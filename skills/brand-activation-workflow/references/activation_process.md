@@ -75,6 +75,19 @@ Once the primary platform is connected and the landing page is verified:
 
 ---
 
+## Live profile (after the brand is accepted)
+
+The live profile is the brand's page in the marketplace app. It uses the same format as the mock profile built earlier for sales collateral, so the team builds it once and reuses it.
+
+- **Source:** copy the brand's row from the collateral log's Mock Profiles tab when one exists, then check prices and URLs for anything stale. Otherwise build the profile fresh in the same format.
+- **New field:** the affiliate tracking link (Landing Page Link). It stays the placeholder [INSERT TRACKING LINK] until the rep pulls it from the brand's affiliate platform.
+- **Network and commission:** the app's Affiliate System field stays blank. Record the brand's actual network and commission separately, and flag any network other than the Primary Platform for the account lead.
+- **Client log:** one row per brand in the client log's Profiles tab, with Setup status and Missing info. A brand already in the tab gets its row replaced in place; a new brand goes on the first empty row. No other rows change, and nothing is written to the collateral log.
+- **Not a fit:** a brand with no recurring subscription, only one-time purchases, or regional-only delivery the team decides against goes in the Not a fit tab with the reason.
+- **Before first contact:** when a brand's partnership request is accepted before anyone has talked to the brand, the output is the profile, the internal checklist and the missing-info list. There is no follow-up email or brand-side checklist yet.
+
+---
+
 ## Platform-specific notes
 
 ### Primary Platform (standard path)
@@ -84,7 +97,7 @@ Most common. Full process as described above.
 Same flow as the primary platform. Integration is in progress — position as available soon, don't block the deal. Set up the account now and confirm connection timing separately.
 
 ### Other platforms
-Network coverage is actively expanding. Typical timeline: a few weeks, depending on development priorities. Keep the deal warm, don't lose momentum — there's no reason setup can't start now.
+Network coverage is actively expanding. Typical timeline: about two weeks, depending on development priorities. Keep the deal warm, don't lose momentum — there's no reason setup can't start now.
 
 ### No affiliate platform / direct setup
 Flag internally. May require a seller-hosted affiliate setup or a direct integration discussion. Don't generate specific technical steps for this scenario — flag it as a pending item instead.

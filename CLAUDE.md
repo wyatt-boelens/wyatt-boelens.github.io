@@ -48,14 +48,13 @@ All pages share one CSS design language. Reuse these exact tokens for anything n
 1. **`signal-prospecting-tool.html`**: The Signal Prospecting Tool. Showcases the public template at https://github.com/wyatt-boelens/signal-prospecting-tool (MIT licensed, v1.1): the hit-to-task flow including the Gmail Sent confirmation step, the three parts (rules, Sheet, Apollo list), the Log columns, eight architecture rules, the ten hard stops and both run prompts.
 2. **`buying-committee-router.html`**: The Buying Committee Router. Classifies each prospect's likely buying-committee role from their title, matches a reference customer, sequences contacts at the same account, and writes a first message. Industry-agnostic framing. Fictional seller: Northbridge.
 3. **`the-campaign-decision.html`**: The Campaign Decision. Sits on top of the Router and decides whether a prospect needs one message or a multi-touch campaign, plus the trade-offs weighed before building it.
-4. **`brand-activation-workflow.html`** and **`skills/brand-activation-workflow/`**: Brand Activation Workflow. Displays a genericized Claude skill (fictional marketplace: Loopline) that turns demo notes into a follow-up email and two checklists. The skill source lives in `skills/brand-activation-workflow/SKILL.md` and `references/activation_process.md`.
+4. **`brand-activation-workflow.html`** and **`skills/brand-activation-workflow/`**: Brand Activation Workflow. Displays a genericized Claude skill (fictional marketplace: Loopline) that turns demo notes into a follow-up email and two checklists, and builds and logs a brand's live profile once the brand is accepted (Step 3a). The page has a problem section, a two-entry routing diagram, the rendered SKILL.md, why this matters and where this stops. The skill source lives in `skills/brand-activation-workflow/SKILL.md` and `references/activation_process.md`.
 5. **`the-continuity-layer.html`**: The Continuity Layer. A daily pipeline prioritization rhythm that carries context from one day to the next, with the three-condition rule for "closed" and the guiding-logic section.
 6. **`beyond-the-battlecard.html`**: Beyond the Battlecard. A seven-part persona framework for outreach copy, with a pressure-test step and a worked Growth Marketer example.
 7. **`index.html`**: the homepage, one card per page above, newest or broadest first.
 
 ## Open items (the remaining update plan)
 
-- Update 3: Brand Activation Workflow. Add the live-profile step (Step 3a) and any other logic changes to the skill source and the page.
 - Update 4: New page `collateral-builder.html` plus `skills/collateral-builder/SKILL.md`.
 - Update 6: Add a section on personalizing sequences already in motion to `the-campaign-decision.html`.
 - Update 7: Refresh the three outreach pages (Router, Campaign Decision, Battlecard) with the current outreach logic, without repeating content across pages.
