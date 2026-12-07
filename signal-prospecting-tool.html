@@ -85,7 +85,7 @@
   <div class="stamp">CASE STUDY — SIGNAL-BASED OUTBOUND</div>
   <h1>Signal Prospecting Tool</h1>
   <p class="subhead">A signal-based outbound system run by Claude with Apollo and a Google Sheet. It finds the moment an account is most likely to say yes, proves it with a dated public source, routes it to the person who can act, and hands a rep a short list to approve before anything is sent.</p>
-  <p class="demo-tag">A public, ready-to-use template, MIT licensed. This one is the real thing, not a reconstruction: the rules, the Sheet template and the prompts below are the actual files in the repository. Anything company-specific is left as a [bracketed placeholder]. Built on lessons from an internal dry run.</p>
+  <p class="demo-tag">A public, ready-to-use template, MIT licensed, currently at v1.1. This one is the real thing, not a reconstruction: the rules, the Sheet template and the prompts below are the actual files in the repository. Anything company-specific is left as a [bracketed placeholder]. Built on lessons from an internal dry run.</p>
   <a class="gh-link" href="https://github.com/wyatt-boelens/signal-prospecting-tool">↗ View the repository on GitHub</a>
 
   <section>
@@ -98,7 +98,7 @@
   <section>
     <div class="eyebrow">How a hit moves through the system</div>
     <div class="diagram-panel">
-      <svg viewBox="0 0 960 900" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;" role="img" aria-label="Flow diagram showing how a signal hit moves from detection through ten hard stops, rep approval, an Apollo task, sending, results and monthly learning">
+      <svg viewBox="0 0 960 1150" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;" role="img" aria-label="Flow diagram showing how a signal hit moves from detection through ten hard stops, rep approval, an Apollo task, sending, a check of the rep's Gmail Sent folder, results and monthly learning">
         <defs>
           <pattern id="bpgrid1" width="24" height="24" patternUnits="userSpaceOnUse">
             <path d="M 24 0 L 0 0 0 24" fill="none" stroke="var(--grid-line)" stroke-width="1"/>
@@ -107,7 +107,7 @@
             <path d="M0,0 L10,5 L0,10 z" fill="var(--accent-amber)"/>
           </marker>
         </defs>
-        <rect width="960" height="900" fill="url(#bpgrid1)"/>
+        <rect width="960" height="1150" fill="url(#bpgrid1)"/>
 
         <rect x="360" y="20" width="240" height="56" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/>
         <text x="480" y="44" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" letter-spacing="0.04em" fill="var(--text-primary)">DETECT</text>
@@ -151,35 +151,53 @@
 
         <rect x="330" y="520" width="300" height="62" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/>
         <text x="480" y="546" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" letter-spacing="0.04em" fill="var(--text-primary)">APOLLO TASK</text>
-        <text x="480" y="565" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">task for the rep · contact on touched list</text>
+        <text x="480" y="565" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">task for the rep · fills column P</text>
         <line x1="480" y1="582" x2="480" y2="618" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow1)"/>
 
         <rect x="330" y="620" width="300" height="56" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/>
         <text x="480" y="644" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" letter-spacing="0.04em" fill="var(--text-primary)">REP SENDS</text>
-        <text x="480" y="662" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">from their own inbox · logs date sent</text>
+        <text x="480" y="662" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">from their own inbox</text>
         <line x1="480" y1="676" x2="480" y2="712" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow1)"/>
 
-        <rect x="330" y="714" width="300" height="60" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/>
-        <text x="480" y="741" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" letter-spacing="0.04em" fill="var(--text-primary)">RESULTS · +14 DAYS</text>
-        <text x="480" y="760" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">reads the actual reply text in Gmail</text>
-        <line x1="630" y1="744" x2="668" y2="744" stroke="var(--grid-line-strong)" stroke-width="1" stroke-dasharray="3,3"/>
-        <text x="674" y="735" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-muted)">Apollo's replied count</text>
-        <text x="674" y="748" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-muted)">includes bounces and</text>
-        <text x="674" y="761" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-muted)">auto-replies, so it's</text>
-        <text x="674" y="774" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-muted)">not the measure</text>
-        <line x1="480" y1="774" x2="480" y2="810" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow1)"/>
+        <polygon points="480,714 620,772 480,830 340,772" fill="var(--navy-panel-2)" stroke="var(--accent-amber-line)" stroke-width="1.5"/>
+        <text x="480" y="768" text-anchor="middle" font-family="var(--font-mono)" font-size="11.5" fill="var(--text-primary)">SEND FOUND IN</text>
+        <text x="480" y="783" text-anchor="middle" font-family="var(--font-mono)" font-size="11.5" fill="var(--text-primary)">GMAIL SENT?</text>
 
-        <rect x="330" y="812" width="300" height="62" rx="4" fill="var(--accent-amber-dim)" stroke="var(--accent-amber-line)"/>
-        <text x="480" y="839" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" letter-spacing="0.04em" fill="var(--accent-amber)">LEARN · MONTHLY</text>
-        <text x="480" y="858" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">Scoreboard: Proven or Cut</text>
+        <line x1="620" y1="772" x2="696" y2="772" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow1)"/>
+        <text x="650" y="764" font-family="var(--font-mono)" font-size="11" fill="var(--accent-amber)">NO</text>
+        <rect x="700" y="748" width="210" height="48" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/>
+        <text x="805" y="770" text-anchor="middle" font-family="var(--font-mono)" font-size="12" letter-spacing="0.04em" fill="var(--text-primary)">OFF THE LIST</text>
+        <text x="805" y="786" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">no send date, no cooldown</text>
 
-        <path d="M 330 843 C 110 843 110 48 360 48" fill="none" stroke="var(--accent-amber-line)" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow1)"/>
-        <text x="14" y="396" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-muted)">Proven signals stay</text>
-        <text x="14" y="410" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-muted)">Active; Cut or reworked</text>
-        <text x="14" y="424" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-muted)">signals go back to</text>
-        <text x="14" y="438" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-muted)">the Signals library</text>
+        <line x1="480" y1="830" x2="480" y2="866" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow1)"/>
+        <text x="492" y="852" font-family="var(--font-mono)" font-size="11" fill="var(--accent-amber)">YES</text>
+
+        <rect x="330" y="868" width="300" height="62" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/>
+        <text x="480" y="894" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" letter-spacing="0.04em" fill="var(--text-primary)">CONFIRM SEND</text>
+        <text x="480" y="913" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">fills date sent (Q) · adds to touched list</text>
+        <line x1="480" y1="930" x2="480" y2="966" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow1)"/>
+
+        <rect x="330" y="968" width="300" height="60" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/>
+        <text x="480" y="995" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" letter-spacing="0.04em" fill="var(--text-primary)">RESULTS · +14 DAYS</text>
+        <text x="480" y="1014" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">reads the actual reply text in Gmail</text>
+        <line x1="630" y1="998" x2="668" y2="998" stroke="var(--grid-line-strong)" stroke-width="1" stroke-dasharray="3,3"/>
+        <text x="674" y="989" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-muted)">Apollo's replied count</text>
+        <text x="674" y="1002" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-muted)">includes bounces and</text>
+        <text x="674" y="1015" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-muted)">auto-replies, so it's</text>
+        <text x="674" y="1028" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-muted)">not the measure</text>
+        <line x1="480" y1="1028" x2="480" y2="1064" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow1)"/>
+
+        <rect x="330" y="1066" width="300" height="62" rx="4" fill="var(--accent-amber-dim)" stroke="var(--accent-amber-line)"/>
+        <text x="480" y="1093" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" letter-spacing="0.04em" fill="var(--accent-amber)">LEARN · MONTHLY</text>
+        <text x="480" y="1112" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">Scoreboard: Proven or Cut</text>
+
+        <path d="M 330 1097 C 110 1097 110 48 360 48" fill="none" stroke="var(--accent-amber-line)" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow1)"/>
+        <text x="14" y="550" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-muted)">Proven signals stay</text>
+        <text x="14" y="564" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-muted)">Active; Cut or reworked</text>
+        <text x="14" y="578" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-muted)">signals go back to</text>
+        <text x="14" y="592" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-muted)">the Signals library</text>
       </svg>
-      <div class="diagram-caption">every hit travels the same path — failing any hard stop drops it, and nothing moves without a rep's Y</div>
+      <div class="diagram-caption">every hit travels the same path — failing any hard stop drops it, nothing moves without a rep's Y, and only a send confirmed in Gmail counts as a touch</div>
     </div>
   </section>
 
@@ -231,9 +249,9 @@
         <rect x="380" y="380" width="200" height="92" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/>
         <text x="480" y="414" text-anchor="middle" font-family="var(--font-mono)" font-size="13" letter-spacing="0.06em" fill="var(--text-primary)">TRACKING</text>
         <text x="480" y="436" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-secondary)">Apollo contacts list</text>
-        <text x="480" y="454" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-muted)">changes: tool, after approval</text>
+        <text x="480" y="454" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-muted)">changes: tool, after a send</text>
         <line x1="480" y1="290" x2="480" y2="378" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow2)"/>
-        <text x="492" y="338" font-family="var(--font-mono)" font-size="9.5" fill="var(--text-muted)">after approval</text>
+        <text x="492" y="338" font-family="var(--font-mono)" font-size="9.5" fill="var(--text-muted)">after a confirmed send</text>
       </svg>
       <div class="diagram-caption">three parts, three owners — Claude reads and writes across all of them each run</div>
     </div>
@@ -283,10 +301,11 @@
         <text x="403" y="82" text-anchor="middle" font-family="var(--font-mono)" font-size="10" letter-spacing="0.04em" fill="var(--text-secondary)">TOOL, AFTER</text>
         <text x="403" y="96" text-anchor="middle" font-family="var(--font-mono)" font-size="10" letter-spacing="0.04em" fill="var(--text-secondary)">APPROVAL</text>
 
-        <rect x="459" y="30" width="92" height="84" rx="4" fill="var(--navy-panel-2)" stroke="var(--text-secondary)"/>
-        <text x="505" y="60" text-anchor="middle" font-family="var(--font-mono)" font-size="15" fill="var(--text-primary)">Q</text>
-        <text x="505" y="82" text-anchor="middle" font-family="var(--font-mono)" font-size="10" letter-spacing="0.04em" fill="var(--text-secondary)">REP:</text>
-        <text x="505" y="96" text-anchor="middle" font-family="var(--font-mono)" font-size="10" letter-spacing="0.04em" fill="var(--text-secondary)">DATE SENT</text>
+        <rect x="459" y="30" width="92" height="84" rx="4" fill="var(--accent-amber-dim)" stroke="var(--accent-amber-line)"/>
+        <text x="505" y="56" text-anchor="middle" font-family="var(--font-mono)" font-size="15" fill="var(--accent-amber)">Q</text>
+        <text x="505" y="76" text-anchor="middle" font-family="var(--font-mono)" font-size="10" letter-spacing="0.04em" fill="var(--text-secondary)">TOOL: DATE</text>
+        <text x="505" y="90" text-anchor="middle" font-family="var(--font-mono)" font-size="10" letter-spacing="0.04em" fill="var(--text-secondary)">SENT, FROM</text>
+        <text x="505" y="104" text-anchor="middle" font-family="var(--font-mono)" font-size="10" letter-spacing="0.04em" fill="var(--text-secondary)">GMAIL SENT</text>
 
         <rect x="557" y="30" width="130" height="84" rx="4" fill="var(--navy-panel-2)" stroke="var(--text-secondary)"/>
         <text x="622" y="60" text-anchor="middle" font-family="var(--font-mono)" font-size="15" fill="var(--text-primary)">R–U</text>
@@ -352,7 +371,7 @@
           <div class="rule-num">05</div>
           <div>
             <div class="rule-title">Signals shouldn't stack on active outreach</div>
-            <p>A hit is dropped if any rep touched the contact or account in the last 30 days, if the contact has been in five or more sequences, or if the company had distress news in the last 90 days. Accounts also get a 60-day cooldown across all reps, one contact per account per run, and a cap of 10 rows per rep per run. Losing hits to these rules is the point.</p>
+            <p>A hit is dropped if any rep touched the contact or account in the last 30 days, if the contact has been in five or more sequences, or if the company had distress news in the last 90 days. Accounts also get a 60-day cooldown across all reps, one contact per account per run, and a cap of 10 rows per rep per run. Losing hits to these rules is the point. A contact counts as touched only after Claude finds the send in the rep's Gmail Sent folder, so a task the rep skipped never blocks an account.</p>
           </div>
         </div>
         <div class="rule">
@@ -404,7 +423,12 @@
       <div class="file-tab">prompts/weekly-run.md</div>
       <pre class="prompt">Run the signal tool weekly run for [your name]. Follow SPEC.md exactly. Read the Signals, Scoreboard, Claims, Peer Proof and Reps tabs of [your Sheet name or link] first. Log up to 10 verified hits to the Log tab with my name in column W, then show me the short list to approve. Ask before any paid Apollo search.</pre>
     </div>
-    <p style="margin-top:16px;">After the run, the rep sets <strong style="color:var(--text-primary);">Approved (O)</strong> to Y or N on their rows, tells Claude to create the Apollo tasks for the Y rows, sends, and fills <strong style="color:var(--text-primary);">Date sent (Q)</strong>.</p>
+    <p style="margin-top:16px;">After the run, the rep sets <strong style="color:var(--text-primary);">Approved (O)</strong> to Y or N on their rows, tells Claude to create the Apollo tasks for the Y rows, and sends them from their own inbox. Then the rep pastes the confirm-sends prompt. Claude checks the rep's Gmail Sent folder, fills <strong style="color:var(--text-primary);">Date sent (Q)</strong> for each send it finds, and adds that contact to the touched list.</p>
+    <div class="file-viewer">
+      <div class="file-tab">prompts/weekly-run.md · confirm-sends prompt</div>
+      <pre class="prompt">Confirm my signal tool sends. For my Log rows with an Apollo task created (P) and no Date sent (Q), check my Gmail Sent folder. For each send you find, fill Q with the send date, then add that contact to the touched list. Leave rows I haven't sent alone.</pre>
+    </div>
+    <p style="margin-top:16px;">About two weeks after sending, the rep runs the results prompt.</p>
     <div class="file-viewer">
       <div class="file-tab">prompts/results-update.md</div>
       <pre class="prompt">Update the signal Log results for my rows sent 14 or more days ago. Read the actual reply text in my Gmail and fill Reply type (R) and Meeting booked (S). Bounces and auto-replies count as "Bounce or auto-reply", not as replies.</pre>
@@ -432,7 +456,7 @@
 
   <section>
     <div class="eyebrow">Where this stops</div>
-    <p>This is a v1.0 template built from the lessons of one internal dry run, so this page claims no results. The Scoreboard exists to find out whether the system beats your own baseline: your positive replies divided by contacts emailed, over roughly the last 90 days.</p>
+    <p>This is a v1.1 template built from the lessons of one internal dry run, so this page claims no results. The Scoreboard exists to find out whether the system beats your own baseline: your positive replies divided by contacts emailed, over roughly the last 90 days.</p>
     <p>It also doesn't replace a person. It doesn't send, it doesn't decide whether an account is worth pursuing, and it doesn't give legal advice (EU and UK contacts are flagged for the rep's review rather than judged). It needs Claude with Apollo, Gmail, Google Sheets and Google Drive connected, an Apollo list of qualified accounts, and a company Google account for the Sheet.</p>
   </section>
 
