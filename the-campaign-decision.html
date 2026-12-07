@@ -51,7 +51,7 @@
 
   <div class="stamp">CASE STUDY — SYSTEMS DESIGN</div>
   <h1>The Campaign Decision</h1>
-  <p class="subhead">A layer that sits on top of the Buying Committee Router. Before running it, this decides whether a prospect just needs one message — the Router's normal job — or a longer campaign spread across several messages over days or weeks. Built so the extra planning only happens when a deal actually calls for it.</p>
+  <p class="subhead">A layer that sits on top of the Buying Committee Router. Before running it, this decides whether a prospect just needs one message — the Router's normal job — or a longer campaign spread across several messages over days or weeks. Built so the extra planning only happens when a deal actually calls for it. A second workflow pre-writes every step of the high-intent sequences contacts are promoted into, so sequences already in motion stay personal too.</p>
   <p class="demo-tag">Genericized reconstruction for portfolio purposes. The architecture below is real and mine. The company and brand names are fictional.</p>
 
   <section>
@@ -185,6 +185,71 @@
   </section>
 
   <section>
+    <div class="eyebrow">Personalizing sequences already in motion</div>
+    <p>The campaign decision happens when a list first comes in. A second workflow handles contacts who are already in sequences. When a contact shows enough buying intent, the rep promotes them into a high-intent email sequence in the sales engagement tool. A daily workflow then pre-writes a personalized version of every step of that sequence for each promoted contact, so the whole sequence reads as written for that person, not only the first email.</p>
+    <div class="diagram-panel">
+      <svg viewBox="0 0 960 580" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;" role="img" aria-label="Diagram: a high-intent contact is enrolled in a sequence; for the rep's own sequences a daily run pre-writes every step, while for another person's sequences only the first manual email's opener is filled; both are tracked in the sales engagement tool and the rep reviews and sends every email">
+        <defs>
+          <pattern id="bpgrid2" width="24" height="24" patternUnits="userSpaceOnUse">
+            <path d="M 24 0 L 0 0 0 24" fill="none" stroke="var(--grid-line)" stroke-width="1"/>
+          </pattern>
+          <marker id="arrow2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="var(--accent-amber)"/>
+          </marker>
+        </defs>
+        <rect width="960" height="580" fill="url(#bpgrid2)"/>
+
+        <rect x="330" y="20" width="300" height="48" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/>
+        <text x="480" y="49" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" letter-spacing="0.04em" fill="var(--text-primary)">CONTACT SHOWS HIGH INTENT</text>
+        <line x1="480" y1="68" x2="480" y2="94" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow2)"/>
+
+        <rect x="330" y="96" width="300" height="48" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/>
+        <text x="480" y="125" text-anchor="middle" font-family="var(--font-mono)" font-size="12" letter-spacing="0.04em" fill="var(--text-primary)">PROMOTED TO A HIGH-INTENT SEQUENCE</text>
+        <line x1="480" y1="144" x2="480" y2="170" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow2)"/>
+
+        <polygon points="480,172 600,220 480,268 360,220" fill="var(--navy-panel-2)" stroke="var(--accent-amber-line)" stroke-width="1.5"/>
+        <text x="480" y="216" text-anchor="middle" font-family="var(--font-mono)" font-size="11.5" fill="var(--text-primary)">WHO OWNS THE</text>
+        <text x="480" y="231" text-anchor="middle" font-family="var(--font-mono)" font-size="11.5" fill="var(--text-primary)">SEQUENCE?</text>
+
+        <line x1="360" y1="220" x2="200" y2="298" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow2)"/>
+        <text x="250" y="248" font-family="var(--font-mono)" font-size="11" fill="var(--accent-amber)">THE REP</text>
+        <line x1="600" y1="220" x2="760" y2="298" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow2)"/>
+        <text x="650" y="248" font-family="var(--font-mono)" font-size="11" fill="var(--accent-amber)">ANOTHER PERSON</text>
+
+        <rect x="60" y="300" width="280" height="76" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/>
+        <text x="200" y="324" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" letter-spacing="0.04em" fill="var(--text-primary)">DAILY RUN</text>
+        <text x="200" y="343" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">pre-writes every step for each contact</text>
+        <text x="200" y="358" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">in batches; the rest wait in a queue</text>
+
+        <rect x="620" y="300" width="280" height="76" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/>
+        <text x="760" y="324" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" letter-spacing="0.04em" fill="var(--text-primary)">OPENER ONLY</text>
+        <text x="760" y="343" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">fills the first manual email's opener</text>
+        <text x="760" y="358" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">their templates and steps untouched</text>
+
+        <text x="214" y="398" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-muted)">Very large batch: personalize the first email only.</text>
+        <text x="214" y="412" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-muted)">The rep decides which sequences get a custom closing email.</text>
+
+        <line x1="200" y1="376" x2="200" y2="428" stroke="var(--accent-amber-line)" stroke-width="1.5"/>
+        <line x1="200" y1="428" x2="440" y2="474" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow2)"/>
+        <line x1="760" y1="376" x2="520" y2="474" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow2)"/>
+
+        <rect x="300" y="476" width="360" height="76" rx="4" fill="var(--accent-amber-dim)" stroke="var(--accent-amber-line)"/>
+        <text x="480" y="502" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" letter-spacing="0.04em" fill="var(--accent-amber)">REP REVIEWS AND SENDS</text>
+        <text x="480" y="521" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">drafts wait as tasks in the sales engagement tool</text>
+        <text x="480" y="536" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">the workflow never sends</text>
+      </svg>
+      <div class="diagram-caption">every step of the rep's own high-intent sequences arrives pre-written; another person's sequences get an opener only</div>
+    </div>
+    <ul class="plain" style="margin-top:20px;">
+      <li>The workflow runs every morning and works through promoted contacts in batches. Contacts it doesn't reach that day wait in a queue for the next run. When a batch is very large, it personalizes only the first email for each contact.</li>
+      <li>Tracking lives in the sales engagement tool's own tasks and lists. The workflow marks each personalized contact with a list there instead of keeping a separate spreadsheet, so the same data never lives in two places.</li>
+      <li>The rep decides which sequences end with a custom closing email.</li>
+      <li>On a sequence another person owns, the workflow fills only the research-based opener in the first manual email. It leaves that person's templates and automatic steps as they are.</li>
+      <li>The workflow never sends anything. Each pre-written email waits as a task, and the rep reviews and sends every one.</li>
+    </ul>
+  </section>
+
+  <section>
     <div class="eyebrow">Extend or rebuild — the trade-off, considered before committing</div>
     <p>Before building this, the real question wasn't whether it was possible — it was whether it would actually make things better, or just look more impressive without being more useful day to day. Weighed honestly against the simpler version that came before:</p>
     <ul class="plain">
@@ -205,7 +270,7 @@
 
   <section>
     <div class="eyebrow">Where this stops</div>
-    <p>This decides effort level and handles timing — it doesn't decide who to target or write the message itself. That's the Buying Committee Router's job, used underneath this system every time, whether the answer is one message or twenty.</p>
+    <p>This decides effort level and handles timing — it doesn't decide who to target or write the message itself. That's the Buying Committee Router's job, used underneath this system every time, whether the answer is one message or twenty. The sequence personalizer writes drafts only; the rep reviews and sends every email.</p>
   </section>
 
   <footer>
