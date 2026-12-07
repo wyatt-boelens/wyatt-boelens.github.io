@@ -37,6 +37,8 @@
   .eyebrow::after{content:'';flex:1;height:1px;background:var(--grid-line-strong);}
   h2{font-family:var(--font-display);font-size:24px;font-weight:600;margin:0 0 18px;color:var(--text-primary);}
   p{color:var(--text-secondary);font-size:16.5px;margin:0 0 14px;} p:last-child{margin-bottom:0;}
+  a.inline{color:var(--accent-amber);text-decoration:none;border-bottom:1px solid var(--accent-amber-line);}
+  a.inline:hover{border-bottom-color:var(--accent-amber);}
   .panel{background:var(--navy-panel);border:1px solid var(--border-subtle);border-radius:6px;padding:28px 30px;}
   .diagram-panel{background:var(--navy-panel);border:1px solid var(--border-subtle);border-radius:6px;padding:20px 12px 8px;overflow-x:auto;}
   .diagram-caption{font-family:var(--font-mono);font-size:11.5px;color:var(--text-muted);text-align:center;margin-top:8px;letter-spacing:0.03em;}
@@ -45,10 +47,27 @@
   .rule:first-child{border-top:none;padding-top:0;}
   .rule-num{font-family:var(--font-mono);font-size:13px;color:var(--accent-amber);padding-top:2px;}
   .rule-title{font-family:var(--font-display);font-size:16.5px;font-weight:600;color:var(--text-primary);margin-bottom:6px;letter-spacing:0.01em;}
-  .rule p{font-size:15.5px;margin-bottom:0;}
+  .rule p{font-size:15.5px;margin-bottom:6px;} .rule p:last-child{margin-bottom:0;}
+  .rule ul,.rule ol{margin:6px 0 8px;padding-left:20px;} .rule li{font-size:15px;color:var(--text-secondary);margin-bottom:4px;line-height:1.55;}
+  .result-wrap{overflow-x:auto;margin-top:8px;}
+  table.simple{width:100%;border-collapse:collapse;font-size:14px;min-width:560px;}
+  table.simple th{font-family:var(--font-mono);font-size:10.5px;letter-spacing:0.08em;text-transform:uppercase;text-align:left;color:var(--accent-amber);padding:10px 12px;border-bottom:1px solid var(--accent-amber-line);}
+  table.simple td{padding:11px 12px;border-bottom:1px solid var(--border-subtle);color:var(--text-secondary);vertical-align:top;}
+  table.simple td:first-child{font-family:var(--font-mono);font-size:12.5px;color:var(--text-primary);white-space:nowrap;}
+  table.simple tr:last-child td{border-bottom:none;}
+  .moments{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px;}
+  .moment{background:var(--navy-panel-2);border:1px solid var(--border-subtle);border-radius:6px;padding:18px 20px;}
+  .moment-name{font-family:var(--font-mono);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent-amber);margin-bottom:8px;}
+  .moment ol{margin:0;padding-left:18px;} .moment li{font-size:14px;color:var(--text-secondary);line-height:1.55;margin-bottom:6px;}
+  .file-viewer{background:var(--navy-panel);border:1px solid var(--border-subtle);border-radius:6px;overflow:hidden;margin-top:16px;}
+  .file-tab{font-family:var(--font-mono);font-size:12.5px;color:var(--text-secondary);background:var(--navy-panel-2);padding:12px 20px;border-bottom:1px solid var(--border-subtle);display:flex;align-items:center;gap:8px;}
+  .file-tab::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--accent-amber);display:inline-block;}
+  pre.prompt{margin:0;padding:20px 24px;font-family:var(--font-mono);font-size:13px;line-height:1.7;color:var(--text-secondary);white-space:pre-wrap;word-break:break-word;}
+  .note{font-family:var(--font-mono);font-size:12.5px;color:var(--text-muted);margin-top:12px;}
   .callout{border:1px dashed var(--border-subtle);background:transparent;border-radius:6px;padding:18px 22px;font-family:var(--font-mono);font-size:13px;color:var(--text-muted);font-style:italic;margin-top:20px;}
   footer{margin-top:88px;padding-top:24px;border-top:1px solid var(--border-subtle);font-family:var(--font-mono);font-size:12px;color:var(--text-muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
-  @media (max-width:600px){ .wrap{padding:40px 16px 64px;} section{margin-top:52px;} .rule{grid-template-columns:1fr;gap:6px;} footer{flex-direction:column;} }
+  @media (max-width:700px){ .moments{grid-template-columns:1fr;} }
+  @media (max-width:600px){ .wrap{padding:40px 16px 64px;} section{margin-top:52px;} .rule{grid-template-columns:1fr;gap:6px;} .panel{padding:22px 18px;} footer{flex-direction:column;} }
 </style>
 </head>
 <body>
@@ -56,13 +75,13 @@
 
   <div class="stamp">CASE STUDY — SYSTEMS DESIGN</div>
   <h1>The Continuity Layer</h1>
-  <p class="subhead">A daily prioritization system that carries pipeline context from one day to the next through conversation rather than a synced database — and is explicit about the trust problem that creates, instead of pretending it away.</p>
-  <p class="demo-tag">Genericized reconstruction for portfolio purposes. The stage model, signal taxonomy, and continuity mechanics are real and mine. Specific tool names and exact CRM stage labels are generalized.</p>
+  <p class="subhead">A daily prioritization system for a partnerships pipeline. Each morning it reads the CRM and the inbox, decides what to do next and in what order, and carries each deal's context forward to the next day. It names the risk of stale information openly and offers the rep a quick resync whenever its picture might be out of date.</p>
+  <p class="demo-tag">Genericized reconstruction for portfolio purposes. The stage model, follow-up rules and daily rhythm are real and mine. The fictional seller is Loopline, a subscription marketplace where subscribers of one brand get perks from partner brands, and every brand named below is fictional.</p>
 
   <section>
     <div class="eyebrow">The problem</div>
-    <p>Most pipeline tools fail in one of two ways. Either they're a dashboard — a status report that tells you what happened but not what to do next — or they're a second system of record that quietly drifts out of sync with the real one, until nobody trusts it enough to actually use it.</p>
-    <p>The harder, more useful problem is building something that decides priority and next action daily, while carrying yesterday's open threads forward — without a live database sync to lean on for certainty. That last part is the actual design challenge: a system built this way has to be honest about what it might have gotten stale, not confident about things it can't actually verify.</p>
+    <p>Most pipeline tools fail in one of two ways. A dashboard reports what happened and leaves the rep to work out what to do next. A second tracking system drifts out of sync with the CRM until nobody trusts it enough to use it.</p>
+    <p>The harder problem is deciding priority and the next action every day while carrying yesterday's open threads forward. A system that does this through conversation, instead of a constant database sync, has to say plainly when its information might be stale and avoid asserting things it can't verify.</p>
   </section>
 
   <section>
@@ -75,7 +94,7 @@
   <section>
     <div class="eyebrow">The daily cycle</div>
     <div class="diagram-panel">
-      <svg viewBox="0 0 900 620" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;" role="img" aria-label="Diagram of the daily pipeline review cycle">
+      <svg viewBox="0 0 960 690" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;" role="img" aria-label="Diagram of the daily cycle: morning kickoff, mid-day updates that repeat all day, and closing the loop, which feeds the next morning; the CRM is the single source of truth; a Monday roll-up and hand-offs to other skills sit below; closed won requires three conditions">
         <defs>
           <pattern id="bpgrid" width="24" height="24" patternUnits="userSpaceOnUse">
             <path d="M 24 0 L 0 0 0 24" fill="none" stroke="var(--grid-line)" stroke-width="1"/>
@@ -84,41 +103,59 @@
             <path d="M0,0 L10,5 L0,10 z" fill="var(--accent-amber)"/>
           </marker>
         </defs>
-        <rect width="900" height="620" fill="url(#bpgrid)"/>
+        <rect width="960" height="690" fill="url(#bpgrid)"/>
 
-        <rect x="330" y="40" width="240" height="64" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/>
-        <text x="450" y="66" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" letter-spacing="0.03em" fill="var(--text-primary)">MORNING KICKOFF</text>
-        <text x="450" y="84" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">pull open threads, prioritize</text>
+        <rect x="330" y="24" width="300" height="80" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/>
+        <text x="480" y="48" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" letter-spacing="0.04em" fill="var(--text-primary)">MORNING KICKOFF</text>
+        <text x="480" y="67" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">CRM tasks and stale deals · new replies first</text>
+        <text x="480" y="82" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">a short, prioritized rundown</text>
 
-        <path d="M 540 104 Q 650 180 680 300" fill="none" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <path d="M 630 74 Q 760 110 760 226" fill="none" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
 
-        <rect x="560" y="304" width="240" height="70" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/>
-        <text x="680" y="332" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" fill="var(--text-primary)">MID-DAY UPDATES</text>
-        <text x="680" y="350" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">activity in → next action out</text>
-        <path d="M 800 320 C 850 320 850 360 800 360" fill="none" stroke="var(--accent-amber-line)" stroke-width="1.3" marker-end="url(#arrow)"/>
-        <text x="855" y="345" font-family="var(--font-mono)" font-size="9.5" fill="var(--text-muted)">repeats</text>
-        <text x="855" y="357" font-family="var(--font-mono)" font-size="9.5" fill="var(--text-muted)">all day</text>
+        <rect x="620" y="230" width="280" height="80" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/>
+        <text x="760" y="254" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" letter-spacing="0.04em" fill="var(--text-primary)">MID-DAY UPDATES</text>
+        <text x="760" y="273" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">activity in → next action out</text>
+        <text x="760" y="288" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">ask only what changes it</text>
+        <path d="M 900 252 C 944 252 944 292 900 292" fill="none" stroke="var(--accent-amber-line)" stroke-width="1.3" marker-end="url(#arrow)"/>
+        <text x="908" y="226" font-family="var(--font-mono)" font-size="9.5" fill="var(--text-muted)">repeats</text>
 
-        <path d="M 560 355 L 340 355" fill="none" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <line x1="620" y1="270" x2="344" y2="270" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
 
-        <rect x="100" y="304" width="240" height="70" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/>
-        <text x="220" y="332" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" fill="var(--text-primary)">CLOSING THE LOOP</text>
-        <text x="220" y="350" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">recap, queue for tomorrow</text>
+        <rect x="60" y="230" width="280" height="80" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/>
+        <text x="200" y="254" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" letter-spacing="0.04em" fill="var(--text-primary)">CLOSING THE LOOP</text>
+        <text x="200" y="273" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">recap by brand, stage, blocker</text>
+        <text x="200" y="288" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">what tomorrow's kickoff searches for</text>
 
-        <path d="M 220 304 Q 250 180 360 104" fill="none" stroke="var(--accent-amber-line)" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
-        <text x="230" y="200" font-family="var(--font-mono)" font-size="10" fill="var(--text-muted)">next day</text>
+        <path d="M 200 230 Q 200 110 326 74" fill="none" stroke="var(--accent-amber-line)" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+        <text x="148" y="150" font-family="var(--font-mono)" font-size="10" fill="var(--text-muted)">next day</text>
 
-        <line x1="330" y1="72" x2="220" y2="72" stroke="var(--grid-line-strong)" stroke-width="1" stroke-dasharray="3,3"/>
-        <text x="15" y="60" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-muted)">Closed Won = ALL THREE:</text>
-        <text x="15" y="74" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-muted)">agreement + demo + profile</text>
-        <text x="15" y="88" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-muted)">— never one alone</text>
+        <rect x="360" y="356" width="240" height="60" rx="4" fill="var(--navy-panel-2)" stroke="var(--accent-amber-line)"/>
+        <text x="480" y="380" text-anchor="middle" font-family="var(--font-mono)" font-size="12" letter-spacing="0.04em" fill="var(--accent-amber)">CRM · SOURCE OF TRUTH</text>
+        <text x="480" y="399" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">read freely · change only with a yes</text>
+        <line x1="480" y1="104" x2="480" y2="352" stroke="var(--grid-line-strong)" stroke-width="1" stroke-dasharray="3,3" marker-end="url(#arrow)"/>
+        <line x1="620" y1="300" x2="604" y2="364" stroke="var(--grid-line-strong)" stroke-width="1" stroke-dasharray="3,3" marker-end="url(#arrow)"/>
+        <line x1="340" y1="300" x2="356" y2="364" stroke="var(--grid-line-strong)" stroke-width="1" stroke-dasharray="3,3" marker-end="url(#arrow)"/>
 
-        <line x1="560" y1="339" x2="450" y2="470" stroke="var(--grid-line-strong)" stroke-width="1" stroke-dasharray="3,3"/>
-        <rect x="240" y="474" width="420" height="60" rx="4" fill="var(--accent-amber-dim)" stroke="var(--accent-amber-line)"/>
-        <text x="450" y="498" text-anchor="middle" font-family="var(--font-mono)" font-size="11.5" fill="var(--accent-amber)">throughout: carried state is provisional —</text>
-        <text x="450" y="514" text-anchor="middle" font-family="var(--font-mono)" font-size="11.5" fill="var(--accent-amber)">offer a resync, never assert stale facts</text>
+        <rect x="40" y="452" width="280" height="88" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/>
+        <text x="180" y="476" text-anchor="middle" font-family="var(--font-mono)" font-size="12" letter-spacing="0.04em" fill="var(--text-primary)">MONDAY ROLL-UP</text>
+        <text x="180" y="495" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">sends, meetings, wins vs last week</text>
+        <text x="180" y="510" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">replies counted from the inbox</text>
+        <text x="180" y="525" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">one line on the biggest stall</text>
+
+        <rect x="640" y="452" width="280" height="88" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/>
+        <text x="780" y="476" text-anchor="middle" font-family="var(--font-mono)" font-size="12" letter-spacing="0.04em" fill="var(--text-primary)">ROUTES OUT</text>
+        <text x="780" y="495" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">copy → outreach skills</text>
+        <text x="780" y="510" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">profiles → Collateral Builder</text>
+        <text x="780" y="525" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">follow-ups → Brand Activation</text>
+        <line x1="760" y1="310" x2="780" y2="448" stroke="var(--grid-line-strong)" stroke-width="1" stroke-dasharray="3,3" marker-end="url(#arrow)"/>
+        <line x1="420" y1="416" x2="300" y2="450" stroke="var(--grid-line-strong)" stroke-width="1" stroke-dasharray="3,3" marker-end="url(#arrow)"/>
+
+        <rect x="200" y="576" width="560" height="78" rx="4" fill="var(--accent-amber-dim)" stroke="var(--accent-amber-line)"/>
+        <text x="480" y="600" text-anchor="middle" font-family="var(--font-mono)" font-size="12" letter-spacing="0.04em" fill="var(--accent-amber)">CLOSED WON = ALL THREE, NEVER ONE ALONE</text>
+        <text x="480" y="620" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-secondary)">accepted partnership + live profile + demo</text>
+        <text x="480" y="637" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-secondary)">two of three = won, not yet demoed → booking the demo is the top priority</text>
       </svg>
-      <div class="diagram-caption">a daily rhythm, not a per-prospect decision tree — the cycle repeats, and each day's close is tomorrow's open</div>
+      <div class="diagram-caption">a daily rhythm, not a per-prospect decision tree; each day's close becomes the next day's open, and carried state stays provisional until checked</div>
     </div>
   </section>
 
@@ -130,35 +167,81 @@
           <div class="rule-num">01</div>
           <div>
             <div class="rule-title">"Closed" requires all three conditions, not one</div>
-            <p>A deal counts as genuinely closed only when every one of three conditions is independently true — not when the easiest or most visible one is. A signed agreement alone isn't the finish line if the operational setup behind it isn't actually done. This is an AND, not an OR, and it's deliberately stricter than what a contract signature alone would suggest.</p>
+            <p>A deal counts as fully closed only when three conditions are each true: the brand accepted the partnership on its affiliate platform, the brand's profile is live in the marketplace app, and the brand has been demoed. A signed agreement alone isn't the finish line if the operational setup behind it isn't done. A brand with the first two and no demo counts as won but sits in its own stage, because it usually has no login and doesn't know how to run its profile yet.</p>
           </div>
         </div>
         <div class="rule">
           <div class="rule-num">02</div>
           <div>
-            <div class="rule-title">Stalled signals get a real taxonomy, not one bucket</div>
-            <p>"I'll circle back when I have time" is not the same as a real no, and it's not the same as an active account still worth pushing on. It gets its own category — parked, not open — pulled out of the active queue without manufacturing a fake next-step date, and only resurfaced if the prospect re-initiates. Collapsing every kind of stall into one undifferentiated "follow up again" bucket is where most pipelines quietly lose track of what's actually still alive.</p>
+            <div class="rule-title">Every deal sits in one defined stage</div>
+            <p>The layer uses the stage names exactly as the CRM returns them. In generic terms:</p>
+            <div class="result-wrap">
+              <table class="simple">
+                <thead><tr><th>Stage</th><th>Meaning</th><th>Next move</th></tr></thead>
+                <tbody>
+                  <tr><td>Targeted</td><td>Receiving outreach. A deal gets a stage only once the brand asks for a demo, engages on its affiliate platform, or is demoed.</td><td>Outreach continues.</td></tr>
+                  <tr><td>Engaged, not registered</td><td>Asked for a demo, was demoed, or engaged on its platform, and is waiting on an approval or its own internal plans.</td><td>Push the next concrete step: book the demo or get the partnership accepted.</td></tr>
+                  <tr><td>Won, not demoed</td><td>Accepted partnership and live profile, no demo yet.</td><td>Top priority: book the demo.</td></tr>
+                  <tr><td>Closed won</td><td>All three conditions met.</td><td>Fully activated; follow up on performance.</td></tr>
+                  <tr><td>Closed lost</td><td>Demoed and said no.</td><td>Off the active list.</td></tr>
+                  <tr><td>Won, then dropped</td><td>Was won, then cancelled and left the marketplace.</td><td>Off the active list.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>One older stage is still in the CRM while it is being cleaned up. The layer never moves a deal into it; when a deal still sits there, it flags the deal and says which current stage it most likely belongs in. Brands stalled on one known blocker, across the two middle stages, get steady nudging against that blocker through CRM tasks and a manual follow-up sequence instead of new outreach.</p>
           </div>
         </div>
         <div class="rule">
           <div class="rule-num">03</div>
           <div>
-            <div class="rule-title">Ask only what changes the next action</div>
-            <p>When new activity comes in, the only questions worth asking are ones that change what happens next. A question that just pads out the exchange without altering the resulting action isn't discovery, it's friction — the system should get to a concrete next step quickly, not interview for its own sake.</p>
+            <div class="rule-title">Partner-platform status is part of each deal's record</div>
+            <p>Many blockers have nothing to do with outreach: a pending application on the brand's affiliate platform, a migration in progress, or an integration still being built. Each deal carries its affiliate platform as a field, and every next step says whether the blocker is platform-side, brand-side or rep-side, because the action differs in each case. Nudging a platform contact is a different move from sending a follow-up email. One standing rule: the rep never applies to a brand's program on its platform before having a conversation, because a rejection starts a cooldown period. A direct message always comes first.</p>
           </div>
         </div>
         <div class="rule">
           <div class="rule-num">04</div>
           <div>
-            <div class="rule-title">Carried state is provisional, not gospel</div>
-            <p>A system that tracks pipeline state through conversation rather than a live database sync has one structural risk: drift. The fix isn't pretending that risk away — it's naming it. When something feels stale, the system says so and offers a low-friction resync rather than asserting a stage with false confidence. That offer stays an offer, never a gate someone has to clear before getting help.</p>
+            <div class="rule-title">Follow-up hygiene keeps every deal dated</div>
+            <ul>
+              <li>Every stalled or demoed account carries a last-touch date and a next-step date. When the rep reports an update, the layer gets or infers both.</li>
+              <li>An account that hasn't moved in about a month, with no stated reason, is flagged for a decision: keep nudging, escalate, or move it to closed lost. A real, stated hold (such as "revisit next quarter") is respected.</li>
+              <li>"Followed up" as the last action more than two weeks ago, with no reply, is a candidate for escalation: a different channel, a different contact, or a deliberate decision to deprioritize. Another identical nudge doesn't count.</li>
+            </ul>
           </div>
         </div>
         <div class="rule">
           <div class="rule-num">05</div>
           <div>
-            <div class="rule-title">Decide sequencing, not content — and hand off cleanly</div>
-            <p>This layer prioritizes and sequences. It doesn't draft outreach copy, build profiles, or decide whether an account is worth pursuing — those stay explicit hand-offs to the right place, or a human call, never something this layer quietly absorbs into itself.</p>
+            <div class="rule-title">A soft no is parked, with no invented follow-up date</div>
+            <p>"I'll circle back when I have time" is a soft no. It differs from a real no and from an active account still worth pushing. The layer stops nudging, removes the deal from the active queue without creating a fake next-step date, tags it parked, and brings it back only if the prospect writes again or the rep asks about it.</p>
+          </div>
+        </div>
+        <div class="rule">
+          <div class="rule-num">06</div>
+          <div>
+            <div class="rule-title">The CRM is the single source of truth, and carried state is provisional</div>
+            <p>Deals, tasks, sequences and contacts live in the CRM. An older follow-up spreadsheet is read only when the rep pastes it, and anything in it that disagrees with the CRM is flagged with a question about which is right. The layer reads the CRM freely and never creates or edits a deal, task, contact or enrollment without the rep's yes for that exact change; it proposes the change instead ("move X to won, not demoed; add a task to book the demo by Friday"). It counts replies from the rep's inbox, because the CRM records only some of them.</p>
+            <p>The layer treats what it knows as true as of the last exchange. When something looks stale, such as a demo date that has passed with no update, it says so and asks. When it's been a while since a real check, it offers a quick resync ("want to paste a fresh snapshot?"), and that offer never blocks help. When a contact name conflicts with the log, or a note reads as an open question ("move to closed lost?"), it flags the conflict instead of resolving it silently.</p>
+          </div>
+        </div>
+        <div class="rule">
+          <div class="rule-num">07</div>
+          <div>
+            <div class="rule-title">Ask only what changes the next action</div>
+            <p>When the rep reports new activity, the only questions worth asking are the ones that change what happens next. "Did they give you a timeline?" earns its place. A question that doesn't change the resulting action slows the rep down, so the layer gets to a concrete next step quickly.</p>
+          </div>
+        </div>
+        <div class="rule">
+          <div class="rule-num">08</div>
+          <div>
+            <div class="rule-title">The layer decides sequencing and hands content to other skills</div>
+            <p>It prioritizes and sequences, and it names where the actual work happens:</p>
+            <ul>
+              <li>Outreach copy, sequences, persona messaging and partner-platform messages go to the outreach skills described on <a class="inline" href="the-campaign-decision.html">The Campaign Decision</a> and <a class="inline" href="beyond-the-battlecard.html">Beyond the Battlecard</a>.</li>
+              <li>Brand profiles for a target brand go to <a class="inline" href="collateral-builder.html">The Collateral Builder</a>.</li>
+              <li>Post-demo follow-ups and activation checklists go to the <a class="inline" href="brand-activation-workflow.html">Brand Activation Workflow</a>.</li>
+              <li>Whether to pursue or drop a brand is always the rep's call. The layer can say that an account looks weak; it never decides.</li>
+            </ul>
           </div>
         </div>
       </div>
@@ -166,13 +249,66 @@
   </section>
 
   <section>
+    <div class="eyebrow">The three daily moments</div>
+    <div class="moments">
+      <div class="moment">
+        <div class="moment-name">Morning kickoff</div>
+        <ol>
+          <li>Read open CRM tasks due today or overdue, and deals with no activity in about 30 days.</li>
+          <li>Check the inbox for replies from those brands and put them at the top.</li>
+          <li>Check the last session for anything promised that the CRM doesn't show yet, and propose the task.</li>
+          <li>Build a short rundown: what's scheduled today, then stalled deals that need a push, then capacity for new prospecting.</li>
+          <li>Give a concrete next action for each item and say where that work happens.</li>
+          <li>Ask the rep what to tackle first.</li>
+        </ol>
+      </div>
+      <div class="moment">
+        <div class="moment-name">Mid-day updates</div>
+        <ol>
+          <li>Update the stage of the brand the rep reported on.</li>
+          <li>Ask only what changes the next action.</li>
+          <li>Give the next step: what to send, who to involve, when to follow up, which platform to chase, or which skill to use.</li>
+          <li>Say so directly when the update shows something has been sitting too long.</li>
+        </ol>
+      </div>
+      <div class="moment">
+        <div class="moment-name">Closing the loop</div>
+        <ol>
+          <li>When the rep is wrapping up, offer a short recap of what moved and what's queued for tomorrow.</li>
+          <li>Name brands, stages and platform blockers explicitly, because tomorrow's kickoff searches for them.</li>
+        </ol>
+      </div>
+    </div>
+    <p style="margin-top:18px;">Drafts prepared by automated workflows, such as the sequence personalizer and the Signal Prospecting Tool's approved tasks, count as part of today's outreach in the rundown, not as new work to plan.</p>
+    <div class="file-viewer">
+      <div class="file-tab">example · morning rundown</div>
+      <pre class="prompt">1. Today: demo with Lumen Sleep at 2:00.
+2. Reply waiting: Northtrail answered yesterday's follow-up. Read it first.
+3. Stalled, brand-side: Verdant Kitchen is won, not demoed, for 3 weeks.
+   Next: book the demo (outreach skill for the email).
+4. Stalled, platform-side: Stride Coach's partnership request is still
+   pending on the Primary Platform. Next: nudge the platform contact.
+5. Capacity: 6 pre-written high-intent tasks are ready to send.
+What do you want to tackle first?</pre>
+    </div>
+    <p class="note">Illustrative format with fictional brands and no real data.</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">The weekly roll-up and the feedback loop</div>
+    <p>On Mondays, or whenever the rep asks for weekly numbers, the layer reports emails sent, meetings and deals won from the CRM's analytics, replies counted from the rep's inbox, deals that changed stage, and overdue tasks. It shows the numbers in a short table beside last week's, followed by one line on the biggest stall. It never invents a number and says what's missing.</p>
+    <p>When the rep acts on one of the layer's calls, the layer treats that as a pattern worth repeating. When the rep overrides a suggestion, it asks briefly why, because the reason behind an override teaches more than an accepted suggestion does.</p>
+  </section>
+
+  <section>
     <div class="eyebrow">Why this matters</div>
-    <p>The value here isn't perfect data — a system carrying state through conversation instead of a live sync will never have that. The value is staying trustworthy despite imperfect data, by being explicit about where the imperfection is instead of quietly asserting confidence it hasn't earned. That's a harder, more useful problem than building a prettier dashboard on top of data nobody's checked lately.</p>
+    <p>A system that carries state through conversation will never have perfect data. It stays trustworthy by saying where its information might be stale and by deferring to the CRM, instead of asserting confidence it hasn't earned. Dated next steps, a defined stage for every deal and a rule for soft nos keep deals from going quiet without anyone deciding they should.</p>
+    <div class="callout">[Placeholder — real numbers will replace this: how often a resync is offered versus needed, and how many prioritization calls get acted on versus overridden.]</div>
   </section>
 
   <section>
     <div class="eyebrow">Where this stops</div>
-    <p>This is a prioritization and continuity layer, not a system of record — the deals board, the tracker, and the sequencing tool stay the actual sources of truth, and this sits deliberately one step removed from all of them. It decides what to do next and in what order; it doesn't draft the outreach, build the profile, or decide whether an account is worth pursuing in the first place. Those calls stay explicit hand-offs, not something absorbed quietly into the prioritization layer itself.</p>
+    <p>This is a prioritization and continuity layer. The CRM stays the system of record, and the layer sits one step removed from it, changing nothing without the rep's yes. It decides what to do next and in what order; it doesn't write the outreach, build the profile, or decide whether an account is worth pursuing. Those stay explicit hand-offs to other skills or to the rep.</p>
   </section>
 
   <footer>
