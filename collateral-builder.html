@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<!-- Portfolio case study. All companies, people and data are fictional. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Collateral Builder — GTM Systems Case Study</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+  :root{
+    --navy-deep:#0F1B2E; --navy-panel:#152640; --navy-panel-2:#1B3050;
+    --grid-line:rgba(138,160,196,0.14); --grid-line-strong:rgba(138,160,196,0.32);
+    --text-primary:#EAF0F8; --text-secondary:#93A8CC; --text-muted:#5E7397;
+    --accent-amber:#E3A94A; --accent-amber-dim:rgba(227,169,74,0.14); --accent-amber-line:rgba(227,169,74,0.55);
+    --border-subtle:rgba(138,160,196,0.22);
+    --font-display:'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+    --font-body:'Source Serif 4', Georgia, ui-serif, serif;
+    --font-mono:'IBM Plex Mono', ui-monospace, 'SFMono-Regular', monospace;
+  }
+  *{box-sizing:border-box;} html,body{margin:0;padding:0;}
+  body{
+    background:var(--navy-deep); color:var(--text-primary); font-family:var(--font-body); line-height:1.6;
+    background-image:linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size:32px 32px;
+  }
+  .wrap{max-width:860px;margin:0 auto;padding:64px 24px 96px;}
+  .stamp{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent-amber);border:1px solid var(--accent-amber-line);padding:5px 10px;border-radius:2px;background:var(--accent-amber-dim);}
+  h1{font-family:var(--font-display);font-weight:600;font-size:clamp(32px,5vw,48px);line-height:1.08;letter-spacing:-0.01em;margin:20px 0 16px;}
+  .subhead{font-size:18px;color:var(--text-secondary);max-width:660px;margin:0 0 8px;}
+  .demo-tag{font-family:var(--font-mono);font-size:12.5px;color:var(--text-muted);margin-top:20px;padding-top:16px;border-top:1px dashed var(--border-subtle);}
+  section{margin-top:72px;}
+  .eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent-amber);margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+  .eyebrow::after{content:'';flex:1;height:1px;background:var(--grid-line-strong);}
+  p{color:var(--text-secondary);font-size:16.5px;margin:0 0 14px;} p:last-child{margin-bottom:0;}
+  .panel{background:var(--navy-panel);border:1px solid var(--border-subtle);border-radius:6px;padding:28px 30px;}
+  .diagram-panel{background:var(--navy-panel);border:1px solid var(--border-subtle);border-radius:6px;padding:20px 12px 8px;overflow-x:auto;}
+  .diagram-caption{font-family:var(--font-mono);font-size:11.5px;color:var(--text-muted);text-align:center;margin-top:8px;letter-spacing:0.03em;}
+  .rules{display:flex;flex-direction:column;gap:0;}
+  .rule{display:grid;grid-template-columns:64px 1fr;gap:20px;padding:22px 0;border-top:1px solid var(--border-subtle);}
+  .rule:first-child{border-top:none;padding-top:0;}
+  .rule-num{font-family:var(--font-mono);font-size:13px;color:var(--accent-amber);padding-top:2px;}
+  .rule-title{font-family:var(--font-display);font-size:16.5px;font-weight:600;color:var(--text-primary);margin-bottom:6px;letter-spacing:0.01em;}
+  .rule p{font-size:15.5px;margin-bottom:0;}
+  .file-viewer{background:var(--navy-panel);border:1px solid var(--border-subtle);border-radius:6px;overflow:hidden;margin-top:14px;}
+  .file-tab{font-family:var(--font-mono);font-size:12.5px;color:var(--text-secondary);background:var(--navy-panel-2);padding:12px 20px;border-bottom:1px solid var(--border-subtle);display:flex;align-items:center;gap:8px;}
+  .file-tab::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--accent-amber);display:inline-block;}
+  ul.out{list-style:none;margin:0;padding:22px 26px;}
+  ul.out li{font-family:var(--font-mono);font-size:13.5px;color:var(--text-secondary);line-height:1.65;padding:6px 0;border-bottom:1px dashed var(--border-subtle);}
+  ul.out li:last-child{border-bottom:none;}
+  ul.out .k{color:var(--text-muted);}
+  ul.out .v{color:var(--text-primary);}
+  ul.out .flag{color:var(--accent-amber);}
+  .callout{border:1px dashed var(--border-subtle);background:transparent;border-radius:6px;padding:18px 22px;font-family:var(--font-mono);font-size:13px;color:var(--text-muted);font-style:italic;margin-top:20px;}
+  .note{font-family:var(--font-mono);font-size:12.5px;color:var(--text-muted);margin-top:14px;}
+  .gh-link{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:12.5px;color:var(--accent-amber);text-decoration:none;border:1px solid var(--accent-amber-line);padding:9px 16px;border-radius:4px;background:var(--accent-amber-dim);margin-top:18px;}
+  .gh-link:hover{background:rgba(227,169,74,0.24);}
+  .gh-link:focus-visible{outline:2px solid var(--accent-amber-line);outline-offset:2px;}
+  footer{margin-top:88px;padding-top:24px;border-top:1px solid var(--border-subtle);font-family:var(--font-mono);font-size:12px;color:var(--text-muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+  @media (max-width:600px){ .wrap{padding:40px 16px 64px;} section{margin-top:52px;} .rule{grid-template-columns:1fr;gap:6px;} .panel{padding:22px 18px;} ul.out{padding:16px 16px;} footer{flex-direction:column;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="stamp">CASE STUDY — SALES COLLATERAL RESEARCH</div>
+  <h1>The Collateral Builder</h1>
+  <p class="subhead">A Claude skill that takes the name of a brand the sales team wants to win and returns an eight-line profile for that brand's sales collateral: its real competitor, two partner brands its subscribers would want, its cheapest plan and its best landing page. When the rep names contacts at the brand, it also writes a researched opening line for each one.</p>
+  <p class="demo-tag">Genericized reconstruction for portfolio purposes. The fictional seller is "Loopline," a subscription marketplace where subscribers of one brand get perks from partner brands. The research steps and pick rules are real and mine; every brand and person below is fictional.</p>
+
+  <section>
+    <div class="eyebrow">The problem</div>
+    <p>Every piece of collateral for a marketplace like this makes one promise to the target brand: your subscribers will get perks from partner brands they actually want, and the partner brands' subscribers will find you. The collateral only works if those partner brands are right for this target. That takes real research for every target: who they compete with, what partners they already have, and who their subscribers actually are.</p>
+    <p>Done by hand, that research takes most of an hour per brand. Done quickly, it produces the obvious pick, which is often a brand the target already partners with, or one whose subscribers look nothing like the target's. A prospect who spots either mistake stops reading.</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">How a target brand becomes a profile</div>
+    <div class="diagram-panel">
+      <svg viewBox="0 0 960 800" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;" role="img" aria-label="Pipeline diagram: a target brand goes through competitor, existing perks and demographics research, splits into a dream match and a roster match, then landing page and cheapest tier, into an eight-bullet profile that is logged automatically, with optional openers for contacts and an optional mock profile">
+        <defs>
+          <pattern id="bpgrid" width="24" height="24" patternUnits="userSpaceOnUse">
+            <path d="M 24 0 L 0 0 0 24" fill="none" stroke="var(--grid-line)" stroke-width="1"/>
+          </pattern>
+          <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="var(--accent-amber)"/>
+          </marker>
+        </defs>
+        <rect width="960" height="800" fill="url(#bpgrid)"/>
+
+        <rect x="230" y="20" width="260" height="56" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/>
+        <text x="360" y="44" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" letter-spacing="0.04em" fill="var(--text-primary)">TARGET BRAND</text>
+        <text x="360" y="62" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">one brand or a list · contacts optional</text>
+        <line x1="360" y1="76" x2="360" y2="102" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+        <rect x="230" y="104" width="260" height="52" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/>
+        <text x="360" y="126" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" letter-spacing="0.04em" fill="var(--text-primary)">TOP COMPETITOR</text>
+        <text x="360" y="144" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">closest subscription mechanic</text>
+        <line x1="360" y1="156" x2="360" y2="182" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+        <rect x="230" y="184" width="260" height="52" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/>
+        <text x="360" y="206" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" letter-spacing="0.04em" fill="var(--text-primary)">EXISTING PERKS</text>
+        <text x="360" y="224" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">categories already claimed</text>
+        <line x1="360" y1="236" x2="360" y2="262" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+        <rect x="230" y="264" width="260" height="52" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/>
+        <text x="360" y="286" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" letter-spacing="0.04em" fill="var(--text-primary)">SUBSCRIBER DATA</text>
+        <text x="360" y="304" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">age, income, gender, behavior</text>
+
+        <line x1="300" y1="316" x2="210" y2="364" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <line x1="420" y1="316" x2="510" y2="364" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+        <rect x="80" y="366" width="250" height="74" rx="4" fill="var(--navy-panel-2)" stroke="var(--accent-amber-line)"/>
+        <text x="205" y="390" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" letter-spacing="0.04em" fill="var(--text-primary)">DREAM MATCH</text>
+        <text x="205" y="408" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">any brand, unconstrained</text>
+        <text x="205" y="423" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">demographic cross-check</text>
+        <rect x="390" y="366" width="250" height="74" rx="4" fill="var(--navy-panel-2)" stroke="var(--accent-amber-line)"/>
+        <text x="515" y="390" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" letter-spacing="0.04em" fill="var(--text-primary)">ROSTER MATCH</text>
+        <text x="515" y="408" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">current partners only</text>
+        <text x="515" y="423" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">occasion fit, never a rival</text>
+
+        <line x1="640" y1="403" x2="676" y2="403" stroke="var(--grid-line-strong)" stroke-width="1" stroke-dasharray="3,3"/>
+        <text x="682" y="382" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-muted)">every hook brand: a consumer</text>
+        <text x="682" y="396" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-muted)">subscription brand, never a</text>
+        <text x="682" y="410" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-muted)">B2B tool, never a rival for</text>
+        <text x="682" y="424" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-muted)">the same audience, never a</text>
+        <text x="682" y="438" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-muted)">brand already being pursued</text>
+
+        <line x1="205" y1="440" x2="350" y2="486" stroke="var(--accent-amber-line)" stroke-width="1.5"/>
+        <line x1="515" y1="440" x2="370" y2="486" stroke="var(--accent-amber-line)" stroke-width="1.5"/>
+        <line x1="360" y1="482" x2="360" y2="488" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+        <rect x="230" y="490" width="260" height="56" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/>
+        <text x="360" y="513" text-anchor="middle" font-family="var(--font-mono)" font-size="12" letter-spacing="0.04em" fill="var(--text-primary)">PAGE + CHEAPEST PLAN</text>
+        <text x="360" y="531" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">checked against primary sources</text>
+        <line x1="360" y1="546" x2="360" y2="572" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+        <rect x="220" y="574" width="280" height="62" rx="4" fill="var(--accent-amber-dim)" stroke="var(--accent-amber-line)"/>
+        <text x="360" y="599" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" letter-spacing="0.04em" fill="var(--accent-amber)">EIGHT-BULLET PROFILE</text>
+        <text x="360" y="618" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">no rationale · gaps flagged inline</text>
+        <line x1="360" y1="636" x2="360" y2="662" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+        <rect x="230" y="664" width="260" height="56" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/>
+        <text x="360" y="687" text-anchor="middle" font-family="var(--font-mono)" font-size="12" letter-spacing="0.04em" fill="var(--text-primary)">PROFILES SHEET</text>
+        <text x="360" y="705" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">logged automatically, one row per brand</text>
+
+        <line x1="500" y1="605" x2="628" y2="605" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <polygon points="720,560 810,605 720,650 630,605" fill="var(--navy-panel-2)" stroke="var(--accent-amber-line)" stroke-width="1.5"/>
+        <text x="720" y="601" text-anchor="middle" font-family="var(--font-mono)" font-size="11.5" fill="var(--text-primary)">CONTACTS</text>
+        <text x="720" y="616" text-anchor="middle" font-family="var(--font-mono)" font-size="11.5" fill="var(--text-primary)">GIVEN?</text>
+        <line x1="720" y1="650" x2="720" y2="678" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <text x="732" y="668" font-family="var(--font-mono)" font-size="11" fill="var(--accent-amber)">YES</text>
+        <rect x="620" y="680" width="200" height="62" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/>
+        <text x="720" y="704" text-anchor="middle" font-family="var(--font-mono)" font-size="12" letter-spacing="0.04em" fill="var(--text-primary)">OPENERS</text>
+        <text x="720" y="722" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">one per person · chat only</text>
+
+        <line x1="220" y1="605" x2="132" y2="660" stroke="var(--grid-line-strong)" stroke-width="1" stroke-dasharray="3,3" marker-end="url(#arrow)"/>
+        <text x="40" y="590" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-muted)">on request</text>
+        <rect x="20" y="662" width="180" height="76" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/>
+        <text x="110" y="686" text-anchor="middle" font-family="var(--font-mono)" font-size="12" letter-spacing="0.04em" fill="var(--text-primary)">MOCK PROFILE</text>
+        <text x="110" y="704" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">for the demo site</text>
+        <text x="110" y="719" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">own tab, never a client</text>
+      </svg>
+      <div class="diagram-caption">research runs in a fixed order so each pick can rule out the one after it; only the eight bullets reach the rep</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">The architecture</div>
+    <div class="panel">
+      <div class="rules">
+        <div class="rule">
+          <div class="rule-num">01</div>
+          <div><div class="rule-title">The competitor is the closest subscription, with a current fact attached</div><p>The skill looks for the rival with the closest one-to-one offer and subscription mechanic, which is usually another membership rather than the biggest name in the category. It attaches one or two current, specific facts, such as a recent partnership or a subscriber count, so the rep has something concrete to say about it.</p></div>
+        </div>
+        <div class="rule">
+          <div class="rule-num">02</div>
+          <div><div class="rule-title">Existing perks rule out partner categories first</div><p>Before picking any partner brand, the skill lists the perks and partnerships the target brand's membership already includes. Those categories are off the table. The most obvious partner in a category is often already partnered with the target, and suggesting it tells the prospect nobody checked.</p></div>
+        </div>
+        <div class="rule">
+          <div class="rule-num">03</div>
+          <div><div class="rule-title">Partner picks follow real subscriber data</div><p>The skill pulls the target brand's actual subscriber demographics from audience-data sources, earnings calls and published surveys, not from the brand's marketing copy. Marketing copy describes who a brand wants; audience data describes who pays.</p></div>
+        </div>
+        <div class="rule">
+          <div class="rule-num">04</div>
+          <div><div class="rule-title">Two partner picks with different limits</div><p>The dream match can be any brand in the world. The skill pulls that candidate's own demographics and compares age, income and gender with the target's; if they diverge, it switches to the brand that matches, even a smaller one. The roster match must be a brand Loopline already works with, confirmed against won deals in Apollo, and is chosen on occasion fit. Both must be consumer subscription brands. Neither can be a B2B tool, a rival for the target's audience, or a brand the team is already pursuing.</p></div>
+        </div>
+        <div class="rule">
+          <div class="rule-num">05</div>
+          <div><div class="rule-title">Prices come from the brand, and a missing subscription is reported</div><p>The skill checks every tier, including lighter companion products that cost less than the main plan, and confirms the price on the brand's own site or app store listing because aggregator sites go stale. When a brand has no recurring subscription, the profile says so and flags it, since that brand may not fit a subscriber-to-subscriber marketplace.</p></div>
+        </div>
+        <div class="rule">
+          <div class="rule-num">06</div>
+          <div><div class="rule-title">The category comes from the app's own list</div><p>The category bullet is always one exact value from the marketplace app's dropdown, so the profile can be filed without editing. A brand that fits none of them is filed as Other.</p></div>
+        </div>
+        <div class="rule">
+          <div class="rule-num">07</div>
+          <div><div class="rule-title">Openers are researched per person and stay in chat</div><p>When the rep names contacts, the skill researches each person first (recent posts, a new role, interviews), then their company's recent moves in that person's area. It writes one or two sentences tying the most recent real angle to Loopline in one step, with no questions and no claims the research didn't show. Funding rounds never count as an angle. Openers are never logged.</p></div>
+        </div>
+        <div class="rule">
+          <div class="rule-num">08</div>
+          <div><div class="rule-title">The output is eight bullets, and gaps are flagged on the line they affect</div><p>The rep gets eight bullets in a fixed order with no written rationale. When a step comes up thin (no reliable demographics, a page the browser couldn't check, conflicting prices), the skill adds a short note in parentheses on that bullet.</p></div>
+        </div>
+        <div class="rule">
+          <div class="rule-num">09</div>
+          <div><div class="rule-title">Every profile is logged without being asked, one row per brand</div><p>After the output, the skill writes each profile to the profiles sheet. A brand already in the sheet gets its row replaced; a new brand goes on the first empty row. No other row changes, and nothing goes to the client log or the signal log.</p></div>
+        </div>
+        <div class="rule">
+          <div class="rule-num">10</div>
+          <div><div class="rule-title">Mock profiles are kept apart from real clients</div><p>On request, the skill builds a full mock profile for the demo site, with a placeholder tracking link. It logs mock profiles to their own tab, so a brand that has only been pitched is never counted as a client. When that brand later signs, the activation skill copies the mock profile into the live app.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Worked example</div>
+    <p>A fictional target brand, Northtrail, sells a running-coaching membership. The rep names one contact there. During research, the first dream-match candidate was a premium meal-kit brand. Its subscribers skewed ten years older and much higher-income than Northtrail's, so the skill switched to a sleep-tracking app whose subscribers matched. Northtrail already bundles a music-streaming partner, so music was ruled out before any pick was made.</p>
+    <div class="file-viewer">
+      <div class="file-tab">output · Northtrail</div>
+      <ul class="out">
+        <li><span class="k">Target brand:</span> <span class="v">Northtrail (Northtrail Pro membership)</span></li>
+        <li><span class="k">Target brand category:</span> <span class="v">Fitness &amp; Wellness</span></li>
+        <li><span class="k">Target brand top competitor:</span> <span class="v">Stride Coach</span></li>
+        <li><span class="k">Target brand complementary match (dream):</span> <span class="v">Lumen Sleep</span> <span class="flag">(demographics from one published survey)</span></li>
+        <li><span class="k">Target brand complementary match (roster):</span> <span class="v">Verdant Kitchen</span></li>
+        <li><span class="k">Target brand description:</span> <span class="v">A running-coaching app that builds weekly training plans around each member's race goal.</span></li>
+        <li><span class="k">Target brand cheapest subscription:</span> <span class="v">$7.99/month, Northtrail Basic (a separate lighter app, not a discount on Pro)</span></li>
+        <li><span class="k">Target brand landing page:</span> <span class="v">https://northtrail.example/pro</span></li>
+        <li><span class="k">Opener — Dana Whitfield, Head of Partnerships:</span> <span class="v">Your post about adding race-day partners for the spring marathon series stood out. Loopline puts those partner perks inside your members' accounts all year, so new runners find Northtrail through brands they already pay for.</span></li>
+      </ul>
+    </div>
+    <p class="note">All names, prices and URLs above are fictional. The flagged bullet shows how a low-confidence data point is marked inline.</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">Why this matters</div>
+    <p>The rep gets a profile in minutes that reflects the same research a careful person would do in an hour: the real competitor, partners the target doesn't already have, and pairings backed by subscriber data. The automatic log gives the team one row per researched brand, and when a pitched brand signs, its mock profile carries straight into activation without a second round of research.</p>
+    <div class="callout">[Placeholder — real numbers will replace this: time per profile before and after, and how often a researched pairing changed after a prospect's feedback.]</div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Where this stops</div>
+    <p>The skill researches and drafts. A person builds the final collateral graphic, decides which brands to pursue, and sends every email. The demographic cross-check depends on public audience data, which some brands don't have; when it's missing, the skill says so on the bullet instead of guessing.</p>
+    <a class="gh-link" href="https://github.com/wyatt-boelens/wyatt-boelens.github.io/blob/main/skills/collateral-builder/SKILL.md">↗ View the skill source on GitHub</a>
+  </section>
+
+  <footer>
+    <span>Wyatt Boelens — GTM Systems / RevOps</span>
+    <span>Demonstration build · genericized architecture, fictional data</span>
+  </footer>
+
+</div>
+</body>
+</html>
