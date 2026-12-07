@@ -32,6 +32,8 @@
   .eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent-amber);margin-bottom:14px;display:flex;align-items:center;gap:10px;}
   .eyebrow::after{content:'';flex:1;height:1px;background:var(--grid-line-strong);}
   p{color:var(--text-secondary);font-size:16.5px;margin:0 0 14px;} p:last-child{margin-bottom:0;}
+  a.inline{color:var(--accent-amber);text-decoration:none;border-bottom:1px solid var(--accent-amber-line);}
+  a.inline:hover{border-bottom-color:var(--accent-amber);}
   ul.plain{margin:0 0 14px;padding-left:22px;} ul.plain li{color:var(--text-secondary);font-size:16.5px;margin-bottom:6px;line-height:1.6;}
   .panel{background:var(--navy-panel);border:1px solid var(--border-subtle);border-radius:6px;padding:28px 30px;}
   .diagram-panel{background:var(--navy-panel);border:1px solid var(--border-subtle);border-radius:6px;padding:20px 12px 8px;overflow-x:auto;}
@@ -41,9 +43,17 @@
   .rule:first-child{border-top:none;padding-top:0;}
   .rule-num{font-family:var(--font-mono);font-size:13px;color:var(--accent-amber);padding-top:2px;}
   .rule-title{font-family:var(--font-display);font-size:16.5px;font-weight:600;color:var(--text-primary);margin-bottom:6px;letter-spacing:0.01em;}
-  .rule p{font-size:15.5px;margin-bottom:0;}
+  .rule p{font-size:15.5px;margin-bottom:6px;} .rule p:last-child{margin-bottom:0;}
+  .rule ul,.rule ol{margin:6px 0 8px;padding-left:20px;} .rule li{font-size:15px;color:var(--text-secondary);margin-bottom:4px;line-height:1.55;}
+  .result-wrap{overflow-x:auto;margin-top:8px;}
+  table.simple{width:100%;border-collapse:collapse;font-size:14px;min-width:560px;}
+  table.simple th{font-family:var(--font-mono);font-size:10.5px;letter-spacing:0.08em;text-transform:uppercase;text-align:left;color:var(--accent-amber);padding:10px 12px;border-bottom:1px solid var(--accent-amber-line);}
+  table.simple td{padding:11px 12px;border-bottom:1px solid var(--border-subtle);color:var(--text-secondary);vertical-align:top;}
+  table.simple td:first-child{font-family:var(--font-mono);font-size:12.5px;color:var(--text-primary);}
+  table.simple tr:last-child td{border-bottom:none;}
+  .callout{border:1px dashed var(--border-subtle);background:transparent;border-radius:6px;padding:18px 22px;font-family:var(--font-mono);font-size:13px;color:var(--text-muted);font-style:italic;margin-top:20px;}
   footer{margin-top:88px;padding-top:24px;border-top:1px solid var(--border-subtle);font-family:var(--font-mono);font-size:12px;color:var(--text-muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
-  @media (max-width:600px){ .wrap{padding:40px 16px 64px;} section{margin-top:52px;} .rule{grid-template-columns:1fr;gap:6px;} footer{flex-direction:column;} }
+  @media (max-width:600px){ .wrap{padding:40px 16px 64px;} section{margin-top:52px;} .rule{grid-template-columns:1fr;gap:6px;} .panel{padding:22px 18px;} footer{flex-direction:column;} }
 </style>
 </head>
 <body>
@@ -51,23 +61,23 @@
 
   <div class="stamp">CASE STUDY — SYSTEMS DESIGN</div>
   <h1>The Campaign Decision</h1>
-  <p class="subhead">A layer that sits on top of the Buying Committee Router. Before running it, this decides whether a prospect just needs one message — the Router's normal job — or a longer campaign spread across several messages over days or weeks. Built so the extra planning only happens when a deal actually calls for it. A second workflow pre-writes every step of the high-intent sequences contacts are promoted into, so sequences already in motion stay personal too.</p>
-  <p class="demo-tag">Genericized reconstruction for portfolio purposes. The architecture below is real and mine. The company and brand names are fictional.</p>
+  <p class="subhead">A layer on top of the Buying Committee Router. For every prospect list, it asks whether the batch needs one personalized message, which is the Router's normal job, or a campaign of several messages over days or weeks, and then runs the matching path. A second workflow pre-writes every step of the high-intent sequences contacts are promoted into, so sequences already in motion stay personal too.</p>
+  <p class="demo-tag">Genericized reconstruction for portfolio purposes. The architecture below is real and mine. The fictional seller is Loopline, a subscription marketplace where subscribers of one brand get perks from partner brands.</p>
 
   <section>
     <div class="eyebrow">The problem</div>
-    <p>Not every prospect deserves the same amount of effort. A well-researched, multi-message campaign makes sense for a short list of high-value accounts. It's overkill for a routine list of fifty — and if the system always defaults to the heavier version, it gets slow enough that people stop using it and just go back to doing things by hand.</p>
+    <p>Prospects deserve different amounts of effort. A researched, multi-message campaign makes sense for a short list of high-value accounts and is too much for a routine list of fifty. When a tool always runs the heavy version, it gets slow enough that reps stop using it and go back to writing by hand.</p>
     <ul class="plain">
-      <li>Always running the full version wastes time on prospects that didn't need it.</li>
-      <li>Always running the fast version misses real opportunities that deserved more effort.</li>
+      <li>Running the full campaign every time wastes hours on prospects who needed one good message.</li>
+      <li>Running the fast pass every time leaves real opportunities with less effort than they deserve.</li>
     </ul>
-    <p>This exists to make that choice explicit every single time, instead of drifting toward whichever option is the default. That's what keeps quick lists quick and real campaigns getting real depth — without extra headcount to manage two separate processes by hand.</p>
+    <p>The Campaign Decision makes the choice explicit for every batch, so routine lists stay quick and important accounts get a full campaign, without a second person managing two separate processes.</p>
   </section>
 
   <section>
-    <div class="eyebrow">How a batch routes through the system</div>
+    <div class="eyebrow">How a task routes through the system</div>
     <div class="diagram-panel">
-      <svg viewBox="0 0 1000 830" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;" role="img" aria-label="Flow diagram of the campaign decision architecture">
+      <svg viewBox="0 0 960 980" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;" role="img" aria-label="Flow diagram: a task is routed to persona work, an automated workflow, or a prospect list; a prospect list is asked fast pass or full campaign; the fast path has six steps and the full campaign ten; results feed back into the next campaign brief">
         <defs>
           <pattern id="bpgrid" width="24" height="24" patternUnits="userSpaceOnUse">
             <path d="M 24 0 L 0 0 0 24" fill="none" stroke="var(--grid-line)" stroke-width="1"/>
@@ -76,68 +86,88 @@
             <path d="M0,0 L10,5 L0,10 z" fill="var(--accent-amber)"/>
           </marker>
         </defs>
-        <rect width="1000" height="830" fill="url(#bpgrid)"/>
+        <rect width="960" height="980" fill="url(#bpgrid)"/>
 
-        <rect x="380" y="20" width="220" height="48" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/>
-        <text x="500" y="49" text-anchor="middle" font-family="var(--font-mono)" font-size="13" letter-spacing="0.05em" fill="var(--text-primary)">PROSPECT LIST INPUT</text>
-        <line x1="500" y1="68" x2="500" y2="102" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <rect x="380" y="20" width="200" height="44" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/>
+        <text x="480" y="47" text-anchor="middle" font-family="var(--font-mono)" font-size="13" letter-spacing="0.05em" fill="var(--text-primary)">TASK COMES IN</text>
+        <line x1="480" y1="64" x2="480" y2="88" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
 
-        <polygon points="500,104 630,155 500,206 370,155" fill="var(--navy-panel-2)" stroke="var(--accent-amber-line)" stroke-width="1.5"/>
-        <text x="500" y="150" text-anchor="middle" font-family="var(--font-mono)" font-size="11.5" fill="var(--text-primary)">FAST PASS OR</text>
-        <text x="500" y="165" text-anchor="middle" font-family="var(--font-mono)" font-size="11.5" fill="var(--text-primary)">FULL CAMPAIGN?</text>
+        <polygon points="480,90 600,138 480,186 360,138" fill="var(--navy-panel-2)" stroke="var(--accent-amber-line)" stroke-width="1.5"/>
+        <text x="480" y="134" text-anchor="middle" font-family="var(--font-mono)" font-size="11.5" fill="var(--text-primary)">STEP 0:</text>
+        <text x="480" y="149" text-anchor="middle" font-family="var(--font-mono)" font-size="11.5" fill="var(--text-primary)">WHAT KIND?</text>
 
-        <text x="230" y="235" text-anchor="middle" font-family="var(--font-mono)" font-size="12" letter-spacing="0.08em" fill="var(--accent-amber)">FAST PATH</text>
-        <text x="770" y="235" text-anchor="middle" font-family="var(--font-mono)" font-size="12" letter-spacing="0.08em" fill="var(--accent-amber)">FULL CAMPAIGN</text>
+        <line x1="360" y1="138" x2="160" y2="222" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <line x1="600" y1="138" x2="800" y2="222" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <rect x="30" y="224" width="260" height="64" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/>
+        <text x="160" y="246" text-anchor="middle" font-family="var(--font-mono)" font-size="12" letter-spacing="0.04em" fill="var(--text-primary)">NO PROSPECT LIST</text>
+        <text x="160" y="264" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">copy or persona question:</text>
+        <text x="160" y="278" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">straight to the persona framework</text>
+        <rect x="670" y="224" width="260" height="64" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/>
+        <text x="800" y="246" text-anchor="middle" font-family="var(--font-mono)" font-size="12" letter-spacing="0.04em" fill="var(--text-primary)">AUTOMATED WORKFLOW</text>
+        <text x="800" y="264" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">its own document answers</text>
+        <text x="800" y="278" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">every question below</text>
 
-        <line x1="410" y1="180" x2="240" y2="252" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
-        <line x1="590" y1="180" x2="760" y2="252" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <line x1="480" y1="186" x2="480" y2="228" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <text x="490" y="212" font-family="var(--font-mono)" font-size="10.5" fill="var(--accent-amber)">PROSPECT LIST</text>
+        <polygon points="480,230 600,280 480,330 360,280" fill="var(--navy-panel-2)" stroke="var(--accent-amber-line)" stroke-width="1.5"/>
+        <text x="480" y="276" text-anchor="middle" font-family="var(--font-mono)" font-size="11.5" fill="var(--text-primary)">FAST PASS OR</text>
+        <text x="480" y="291" text-anchor="middle" font-family="var(--font-mono)" font-size="11.5" fill="var(--text-primary)">FULL CAMPAIGN?</text>
+        <text x="612" y="318" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-muted)">asked every batch, never inferred</text>
 
-        <rect x="80" y="256" width="300" height="52" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/>
-        <text x="230" y="288" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" fill="var(--text-primary)">FUNCTION CLASSIFY</text>
-        <line x1="230" y1="308" x2="230" y2="336" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <line x1="360" y1="280" x2="210" y2="366" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <line x1="600" y1="280" x2="750" y2="366" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <text x="200" y="350" text-anchor="middle" font-family="var(--font-mono)" font-size="12" letter-spacing="0.08em" fill="var(--accent-amber)">FAST PATH</text>
+        <text x="760" y="350" text-anchor="middle" font-family="var(--font-mono)" font-size="12" letter-spacing="0.08em" fill="var(--accent-amber)">FULL CAMPAIGN</text>
 
-        <rect x="80" y="340" width="300" height="52" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/>
-        <text x="230" y="372" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" fill="var(--text-primary)">COMPLEMENTARY MATCH</text>
-        <line x1="230" y1="392" x2="230" y2="420" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <g font-family="var(--font-mono)" font-size="11.5" letter-spacing="0.03em" text-anchor="middle">
+          <rect x="80" y="370" width="240" height="40" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/><text x="200" y="395" fill="var(--text-primary)">CLASSIFY BY FUNCTION</text>
+          <line x1="200" y1="410" x2="200" y2="422" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
+          <rect x="80" y="424" width="240" height="40" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/><text x="200" y="449" fill="var(--text-primary)">PEER + HOOK BRANDS</text>
+          <line x1="200" y1="464" x2="200" y2="476" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
+          <rect x="80" y="478" width="240" height="40" rx="4" fill="var(--navy-panel-2)" stroke="var(--accent-amber-line)"/><text x="200" y="503" fill="var(--text-primary)">RESEARCH OR TEMPLATE?</text>
+          <line x1="200" y1="518" x2="200" y2="530" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
+          <rect x="80" y="532" width="240" height="40" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/><text x="200" y="557" fill="var(--text-primary)">OPENER + PROBLEM</text>
+          <line x1="200" y1="572" x2="200" y2="584" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
+          <rect x="80" y="586" width="240" height="40" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/><text x="200" y="611" fill="var(--text-primary)">DUPLICATE CHECK</text>
+          <line x1="200" y1="626" x2="200" y2="638" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
+          <rect x="80" y="640" width="240" height="40" rx="4" fill="var(--accent-amber-dim)" stroke="var(--accent-amber-line)"/><text x="200" y="665" fill="var(--accent-amber)">ONE TABLE</text>
 
-        <rect x="80" y="424" width="300" height="52" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/>
-        <text x="230" y="450" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" fill="var(--text-primary)">RESEARCH GATE</text>
-        <text x="230" y="466" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">asked every batch</text>
-        <line x1="230" y1="476" x2="230" y2="504" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
+          <rect x="640" y="370" width="240" height="40" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/><text x="760" y="395" fill="var(--text-primary)">1 · INGEST</text>
+          <line x1="760" y1="410" x2="760" y2="418" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
+          <rect x="640" y="420" width="240" height="40" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/><text x="760" y="445" fill="var(--text-primary)">2 · CAMPAIGN BRIEF</text>
+          <line x1="760" y1="460" x2="760" y2="468" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
+          <rect x="640" y="470" width="240" height="40" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/><text x="760" y="495" fill="var(--text-primary)">3 · SEGMENTATION BRIEF</text>
+          <line x1="760" y1="510" x2="760" y2="518" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
+          <rect x="640" y="520" width="240" height="40" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/><text x="760" y="545" fill="var(--text-primary)">4 · FUNCTION + ROLE</text>
+          <line x1="760" y1="560" x2="760" y2="568" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
+          <rect x="640" y="570" width="240" height="40" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/><text x="760" y="595" fill="var(--text-primary)">5 · PEER + HOOK BRANDS</text>
+          <line x1="760" y1="610" x2="760" y2="618" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
+          <rect x="640" y="620" width="240" height="40" rx="4" fill="var(--navy-panel-2)" stroke="var(--accent-amber-line)"/><text x="760" y="645" fill="var(--text-primary)">6 · RESEARCH OR TEMPLATE?</text>
+          <line x1="760" y1="660" x2="760" y2="668" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
+          <rect x="640" y="670" width="240" height="40" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/><text x="760" y="695" fill="var(--text-primary)">7 · MESSAGING RULES</text>
+          <line x1="760" y1="710" x2="760" y2="718" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
+          <rect x="640" y="720" width="240" height="40" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/><text x="760" y="745" fill="var(--text-primary)">8 · CADENCE + SEQUENCING</text>
+          <line x1="760" y1="760" x2="760" y2="768" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
+          <rect x="640" y="770" width="240" height="40" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/><text x="760" y="795" fill="var(--text-primary)">9 · DUPLICATE CHECK</text>
+          <line x1="760" y1="810" x2="760" y2="818" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
+          <rect x="640" y="820" width="240" height="40" rx="4" fill="var(--accent-amber-dim)" stroke="var(--accent-amber-line)"/><text x="760" y="845" fill="var(--accent-amber)">10 · TWO OUTPUT VIEWS</text>
+        </g>
 
-        <rect x="80" y="508" width="300" height="52" rx="4" fill="var(--accent-amber-dim)" stroke="var(--accent-amber-line)"/>
-        <text x="230" y="540" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" letter-spacing="0.03em" fill="var(--accent-amber)">SINGLE TABLE OUTPUT</text>
+        <text x="480" y="500" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-muted)">both paths ask</text>
+        <text x="480" y="514" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-muted)">research or templates</text>
+        <text x="480" y="528" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-muted)">on every batch</text>
+        <line x1="400" y1="510" x2="324" y2="500" stroke="var(--grid-line-strong)" stroke-width="1" stroke-dasharray="3,3"/>
+        <line x1="560" y1="520" x2="636" y2="636" stroke="var(--grid-line-strong)" stroke-width="1" stroke-dasharray="3,3"/>
 
-        <rect x="620" y="256" width="300" height="52" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/>
-        <text x="770" y="282" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" fill="var(--text-primary)">CAMPAIGN + SEGMENT BRIEF</text>
-        <text x="770" y="298" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">bundled into one ask</text>
-        <line x1="770" y1="308" x2="770" y2="336" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-        <rect x="620" y="340" width="300" height="52" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/>
-        <text x="770" y="366" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" fill="var(--text-primary)">FUNCTION + AUTHORITY</text>
-        <text x="770" y="382" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">two independent layers</text>
-        <line x1="770" y1="392" x2="770" y2="420" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-        <rect x="620" y="424" width="300" height="52" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/>
-        <text x="770" y="450" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" fill="var(--text-primary)">DUAL BRAND MATCH</text>
-        <text x="770" y="466" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">fit + soft social proof</text>
-        <line x1="770" y1="476" x2="770" y2="504" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-        <rect x="620" y="508" width="300" height="52" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/>
-        <text x="770" y="534" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" fill="var(--text-primary)">RESEARCH GATE</text>
-        <text x="770" y="550" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">asked every batch</text>
-        <line x1="770" y1="560" x2="770" y2="588" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-        <rect x="620" y="592" width="300" height="52" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/>
-        <text x="770" y="618" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" fill="var(--text-primary)">CADENCE + DEDUP CHECK</text>
-        <text x="770" y="634" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">variant rotation applied</text>
-        <line x1="770" y1="644" x2="770" y2="672" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-        <rect x="620" y="676" width="300" height="52" rx="4" fill="var(--accent-amber-dim)" stroke="var(--accent-amber-line)"/>
-        <text x="770" y="702" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" letter-spacing="0.03em" fill="var(--accent-amber)">DUAL OUTPUT</text>
-        <text x="770" y="718" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">step-grouped + per-prospect</text>
+        <line x1="200" y1="680" x2="420" y2="896" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <line x1="760" y1="860" x2="560" y2="896" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <rect x="330" y="898" width="300" height="56" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/>
+        <text x="480" y="921" text-anchor="middle" font-family="var(--font-mono)" font-size="12" letter-spacing="0.04em" fill="var(--text-primary)">RESULTS FEED BACK</text>
+        <text x="480" y="939" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">reply rate by persona and problem angle</text>
+        <path d="M 630 926 L 920 926 L 920 440 L 884 440" fill="none" stroke="var(--grid-line-strong)" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+        <text x="914" y="700" text-anchor="end" font-family="var(--font-mono)" font-size="10" fill="var(--text-muted)" transform="rotate(-90 914 700)">best angle leads the next brief</text>
       </svg>
-      <div class="diagram-caption">same input, two genuinely different depths — chosen deliberately, every time, never inferred</div>
+      <div class="diagram-caption">Step 0 routes every task first; a prospect list then gets the same question every time, and results from sent sequences shape the next campaign brief</div>
     </div>
   </section>
 
@@ -147,38 +177,78 @@
       <div class="rules">
         <div class="rule">
           <div class="rule-num">01</div>
-          <div>
-            <div class="rule-title">Every batch starts with the same question, asked out loud</div>
-            <p>Before anything happens, the system asks: one message, or a real campaign? It never assumes based on list size — asking every time is what keeps the fast option from quietly disappearing.</p>
-          </div>
+          <div><div class="rule-title">Every task is routed before any work starts</div>
+            <p>Step 0 sorts each task into one of three routes:</p>
+            <ul>
+              <li>A request with no prospect list (drafting or reviewing copy for one role, or a question about how a persona would react) skips the mode question and goes straight to the persona framework on <a class="inline" href="beyond-the-battlecard.html">Beyond the Battlecard</a>.</li>
+              <li>A run inside an automated workflow, such as the Signal Prospecting Tool or the sequence personalizer below, skips every question on this page. That workflow's own document already answers them, and a scheduled run has no one to ask. Its listed writes to the CRM are the rep's standing approval for exactly those writes.</li>
+              <li>A prospect list goes to the mode question.</li>
+            </ul></div>
         </div>
         <div class="rule">
           <div class="rule-num">02</div>
-          <div>
-            <div class="rule-title">What to say and how to say it are decided separately</div>
-            <p>What the message is about uses the same role logic as the Buying Committee Router. How it's delivered — formality, follow-up frequency — is a separate decision. Keeping these apart means message content never needs rebuilding just because delivery style changes.</p>
-          </div>
+          <div><div class="rule-title">Every prospect batch gets the same question</div><p>Before doing anything else, Claude asks the rep: "Quick single-touch pass, or full multi-touch campaign build?" and waits for the answer. It never infers the answer from the size of the list or the wording of the request. Asking every time keeps the fast option from quietly disappearing.</p></div>
         </div>
         <div class="rule">
           <div class="rule-num">03</div>
-          <div>
-            <div class="rule-title">Two different reasons to mention another company, kept separate</div>
-            <p>One kind of reference answers "why would this make sense for you." A different kind answers "why now" — a direct competitor already doing this, which carries real risk if handled carelessly. That second kind stays vague and safe by default, specific only with direct approval.</p>
-          </div>
+          <div><div class="rule-title">The fast path stays fast</div><p>The fast path classifies each person by function only, using the <a class="inline" href="buying-committee-router.html">Router's</a> keyword order, matches a peer brand and a hook brand, asks whether to research or use templates, and writes an opener and a problem sentence for each person. It returns one table, flags weak fits and contacts with no true peer brand, adds one line of sequencing advice when two people share a company, and runs the duplicate check. It skips the campaign brief, the role layer and the cadence playbook.</p></div>
         </div>
         <div class="rule">
           <div class="rule-num">04</div>
-          <div>
-            <div class="rule-title">The same mistake never goes out twice to the same account</div>
-            <p>An early test caught two people at one company getting the exact same message. Fixed two ways: the wording rotates between options, and timing is staggered so two contacts at one company never get the same message the same day.</p>
-          </div>
+          <div><div class="rule-title">The full campaign asks its questions up front, in two messages</div>
+            <p>After ingesting the list (name, company, title, email and any other columns), Claude sends the campaign brief as one message:</p>
+            <ul>
+              <li>What outcome should this outreach produce?</li>
+              <li>Should the messaging hold one theme across every step, or change step by step? The default keeps the first, third and fourth sentences of each email stable and swaps the problem sentence each step, so reply rates show which problem lands.</li>
+              <li>How many steps? Claude defaults to four and says so as an assumption.</li>
+            </ul>
+            <p>Then it sends the segmentation brief as a second message: any exclusions (for example a seniority cutoff), and whether to use the buying-committee role layer this batch. The output is grouped by the prospect's category as well as persona, because peer proof only works when a group shares a category.</p></div>
         </div>
         <div class="rule">
           <div class="rule-num">05</div>
-          <div>
-            <div class="rule-title">Timing comes from a proven playbook, not a fresh guess every time</div>
-            <p>A small set of tested timing patterns, chosen by list size and account size, not researched from scratch each run. Every pattern is realistic for one person to actually execute — not a team-sized plan nobody could run alone.</p>
-          </div>
+          <div><div class="rule-title">Classification reuses the Router's two layers</div><p>Every contact gets a function from the <a class="inline" href="buying-committee-router.html">Router</a>, with the batch's exclusions applied. The role layer (decision maker, influencer or end user) is added only when the rep asks for it, and it changes delivery only. Anything that doesn't cleanly fit is flagged for review instead of forced into a bucket or dropped.</p></div>
+        </div>
+        <div class="rule">
+          <div class="rule-num">06</div>
+          <div><div class="rule-title">Two kinds of brand reference, each with its own job</div><p>A peer brand tells the prospect that companies like theirs already work with Loopline. It is chosen by the Router's category-first matching and appears in the first sentence. A hook brand tells the prospect who they would reach: a Loopline brand whose subscribers share the prospect's audience or lifestyle. It is never a direct competitor of the prospect and never the same brand as the peer. Claude reads the current roster from won deals in the CRM for every batch, and one contact sees the same peer and hook brands in every step of their sequence.</p></div>
+        </div>
+        <div class="rule">
+          <div class="rule-num">07</div>
+          <div><div class="rule-title">Research or templates is asked on every batch</div>
+            <ul>
+              <li>The templated route builds each email from a library of touch jobs and persona tensions. When two prospects in a batch share a persona at the same step, the wording rotates between two voice variants.</li>
+              <li>The research route checks each prospect's recent posts, hiring, launches, company news and industry shifts. A funding round never counts as a usable trigger. For batches over about 15 prospects, Claude checks in before researching everyone. When it finds no signal for a person, it says so and falls back to that persona's template.</li>
+              <li>For executives on the research route, the problem sentence challenges how the executive likely thinks about the problem, instead of restating the news.</li>
+              <li>Weak fits skip full research and full generation on either route.</li>
+            </ul></div>
+        </div>
+        <div class="rule">
+          <div class="rule-num">08</div>
+          <div><div class="rule-title">Messages follow one framework and one set of accuracy rules</div><p>Every email follows the four-sentence framework, the accuracy and clarity rules, and the two quality tests on <a class="inline" href="beyond-the-battlecard.html">Beyond the Battlecard</a>. Subject lines are one to three words, with two or three options per step, and cold emails carry no meeting link.</p></div>
+        </div>
+        <div class="rule">
+          <div class="rule-num">09</div>
+          <div><div class="rule-title">Timing comes from three tested patterns</div>
+            <p>Claude picks a pattern by persona mix and account size instead of planning timing from scratch. Every pattern is one a single rep can run alone.</p>
+            <div class="result-wrap">
+              <table class="simple">
+                <thead><tr><th>Pattern</th><th>When</th><th>Schedule</th></tr></thead>
+                <tbody>
+                  <tr><td>Single-threaded</td><td>One contact per account</td><td>Email on day 1, a LinkedIn connection note on day 3 or 4, then emails on days 7, 12 and 18.</td></tr>
+                  <tr><td>Multi-threaded</td><td>Two or more contacts at one account</td><td>The lower-authority contact goes first. The higher-authority contact starts 3 or 4 days later, using anything learned. Each then follows the single-threaded rhythm, offset by the same gap.</td></tr>
+                  <tr><td>Strong signal</td><td>A fresh, timely trigger for one contact</td><td>Email and a LinkedIn message about the same signal on day 1, then emails on days 5, 10 and 15.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Two contacts at one account never get the same copy on the same day, and the voice variants rotate so the wording differs too. Manual sends go out on Monday or Wednesday, never on weekends.</p></div>
+        </div>
+        <div class="rule">
+          <div class="rule-num">10</div>
+          <div><div class="rule-title">A duplicate check runs before anyone is enrolled</div><p>Claude searches the CRM for each contact by name and company and reads their sequence history. It flags anyone already in an active sequence, or who finished one in the last 90 days, with the sequence name and date. The check never blocks a contact; the rep decides.</p></div>
+        </div>
+        <div class="rule">
+          <div class="rule-num">11</div>
+          <div><div class="rule-title">The full campaign returns two views of the same work</div><p>The first view is a step-grouped table ready to load into the sales engagement tool: every first email together, then every second email, with columns for persona, role, peer brand, hook brand, problem, subject options and message. The second view is a per-prospect summary showing each person's full sequence top to bottom for review. A short list of flags follows both views: weak fits, judgment calls, missing peer brands, sequencing notes and duplicate-check hits.</p></div>
         </div>
       </div>
     </div>
@@ -186,7 +256,7 @@
 
   <section>
     <div class="eyebrow">Personalizing sequences already in motion</div>
-    <p>The campaign decision happens when a list first comes in. A second workflow handles contacts who are already in sequences. When a contact shows enough buying intent, the rep promotes them into a high-intent email sequence in the sales engagement tool. A daily workflow then pre-writes a personalized version of every step of that sequence for each promoted contact, so the whole sequence reads as written for that person, not only the first email.</p>
+    <p>The campaign decision happens when a list first comes in. A second workflow handles contacts who are already in sequences. When a contact shows enough buying intent, the rep promotes them into a high-intent email sequence in the sales engagement tool. A daily workflow then pre-writes a personalized version of every step of that sequence for each promoted contact, so the whole sequence reads as written for that person.</p>
     <div class="diagram-panel">
       <svg viewBox="0 0 960 580" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;" role="img" aria-label="Diagram: a high-intent contact is enrolled in a sequence; for the rep's own sequences a daily run pre-writes every step, while for another person's sequences only the first manual email's opener is filled; both are tracked in the sales engagement tool and the rep reviews and sends every email">
         <defs>
@@ -250,27 +320,33 @@
   </section>
 
   <section>
-    <div class="eyebrow">Extend or rebuild — the trade-off, considered before committing</div>
-    <p>Before building this, the real question wasn't whether it was possible — it was whether it would actually make things better, or just look more impressive without being more useful day to day. Weighed honestly against the simpler version that came before:</p>
+    <div class="eyebrow">How results feed back</div>
+    <p>When the rep asks how sequences are doing, or before Claude recommends a theme in the campaign brief, it pulls the number of sends per sequence from the sales engagement tool's analytics. It counts replies from the rep's own inbox, because the tool records only a small share of real replies. It reports the reply rate by sequence and persona, and by problem angle wherever the sequence name or step variant shows which angle ran.</p>
+    <p>Claude names a winning angle only after about 30 sends per angle. New copy for a persona leads with that persona's best-performing problem angle, and Claude says so plainly when there isn't enough data yet.</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">Extend or rebuild: the trade-offs weighed before building</div>
+    <p>Before building the full-campaign path, I compared it with the simpler single-message version that came before it, one measure at a time:</p>
     <ul class="plain">
-      <li><strong style="color:var(--text-primary);">Speed on a routine batch</strong> — unchanged. A normal list still runs just as fast, since the fast option stays available on purpose.</li>
-      <li><strong style="color:var(--text-primary);">Personalization depth</strong> — clearly better. A real multi-touch campaign, when one's warranted, goes deeper than a single message ever could.</li>
-      <li><strong style="color:var(--text-primary);">Consistency</strong> — slightly worse. More moving parts means more room for something to get applied differently from one campaign to the next.</li>
-      <li><strong style="color:var(--text-primary);">Usability of the output</strong> — better. Output is grouped for direct use now, not a raw table someone has to reformat first.</li>
-      <li><strong style="color:var(--text-primary);">Relationship risk</strong> — worse, but managed. Referencing another company's status carries real risk if handled carelessly — the system defaults to caution, but the exposure is real in a way the simpler version didn't have.</li>
-      <li><strong style="color:var(--text-primary);">Maintenance</strong> — worse. More logic, more pieces, more that can eventually need updating.</li>
+      <li>Speed on a routine batch stayed the same, because the fast path remains available on purpose.</li>
+      <li>Personalization depth improved. A multi-step campaign goes deeper than a single message when an account warrants it.</li>
+      <li>Consistency got slightly worse. More moving parts leave more room for a rule to be applied differently from one campaign to the next.</li>
+      <li>The output became easier to use, because it arrives grouped for loading instead of as a raw table to reformat.</li>
+      <li>Relationship risk went up, and the system manages it. Mentioning another company carries real risk if handled carelessly, so the system defaults to caution.</li>
+      <li>Maintenance got heavier, with more logic and more pieces to update.</li>
     </ul>
-    <p>Not every measure moved in the right direction. What made it worth building anyway was making sure the fast, simple option never actually disappeared — that's what kept this a real upgrade instead of just a more complicated version of the same tool.</p>
+    <p>Three of the six measures moved the wrong way. I built it anyway because the fast path stayed in place, so reps lost none of the speed they already had.</p>
   </section>
 
   <section>
     <div class="eyebrow">Why this matters</div>
-    <p>Most people evaluate a new system by what it can do. Fewer check what happens to the thing it's replacing — whether it quietly stops getting used because it got too complicated. Checking that trade-off before building, not after, is what kept this from becoming a more powerful tool that actually gets opened less.</p>
+    <p>A new tool is usually judged by what it adds. This one was also judged by what it might cost the tool it extends: if the full campaign had made every batch slow, reps would have stopped opening it. Asking the mode question on every batch keeps the quick path quick, and the results loop tells the rep which problem angle each persona responds to.</p>
   </section>
 
   <section>
     <div class="eyebrow">Where this stops</div>
-    <p>This decides effort level and handles timing — it doesn't decide who to target or write the message itself. That's the Buying Committee Router's job, used underneath this system every time, whether the answer is one message or twenty. The sequence personalizer writes drafts only; the rep reviews and sends every email.</p>
+    <p>This layer decides the effort level and the timing. It doesn't decide who to target, and it doesn't classify people or write the first line; those come from the <a class="inline" href="buying-committee-router.html">Buying Committee Router</a>, which runs underneath every time, whether the answer is one message or a full campaign. The sequence personalizer writes drafts only, and the rep reviews and sends every email.</p>
   </section>
 
   <footer>

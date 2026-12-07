@@ -33,6 +33,8 @@
   .eyebrow::after{content:'';flex:1;height:1px;background:var(--grid-line-strong);}
   h2{font-family:var(--font-display);font-size:26px;font-weight:600;margin:0 0 18px;color:var(--text-primary);}
   p{color:var(--text-secondary);font-size:16.5px;margin:0 0 14px;} p:last-child{margin-bottom:0;}
+  a.inline{color:var(--accent-amber);text-decoration:none;border-bottom:1px solid var(--accent-amber-line);}
+  a.inline:hover{border-bottom-color:var(--accent-amber);}
   ul.plain{margin:0 0 14px;padding-left:22px;} ul.plain li{color:var(--text-secondary);font-size:16.5px;margin-bottom:6px;line-height:1.6;}
   .panel{background:var(--navy-panel);border:1px solid var(--border-subtle);border-radius:6px;padding:28px 30px;}
   .diagram-panel{background:var(--navy-panel);border:1px solid var(--border-subtle);border-radius:6px;padding:20px 12px 8px;overflow-x:auto;}
@@ -43,7 +45,7 @@
   .rule-num{font-family:var(--font-mono);font-size:13px;color:var(--accent-amber);padding-top:2px;}
   .rule-title{font-family:var(--font-display);font-size:16.5px;font-weight:600;color:var(--text-primary);margin-bottom:6px;letter-spacing:0.01em;}
   .rule p{font-size:15.5px;margin-bottom:6px;} .rule p:last-child{margin-bottom:0;}
-  .rule ul{margin:6px 0 0;padding-left:20px;} .rule ul li{font-size:15px;color:var(--text-secondary);margin-bottom:4px;line-height:1.55;}
+  .rule ul,.rule ol{margin:6px 0 8px;padding-left:20px;} .rule li{font-size:15px;color:var(--text-secondary);margin-bottom:4px;line-height:1.55;}
   .callout{border:1px dashed var(--border-subtle);background:transparent;border-radius:6px;padding:18px 22px;font-family:var(--font-mono);font-size:13px;color:var(--text-muted);font-style:italic;margin-top:20px;}
   .result-wrap{margin-top:24px;overflow-x:auto;}
   table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:780px;}
@@ -57,32 +59,32 @@
   .sequence-company{font-family:var(--font-mono);font-size:11px;letter-spacing:0.05em;text-transform:uppercase;color:var(--accent-amber);margin-bottom:4px;}
   .sequence-text{font-size:14px;color:var(--text-secondary);}
   footer{margin-top:88px;padding-top:24px;border-top:1px solid var(--border-subtle);font-family:var(--font-mono);font-size:12px;color:var(--text-muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
-  @media (max-width:600px){ .wrap{padding:40px 16px 64px;} section{margin-top:52px;} .rule{grid-template-columns:1fr;gap:6px;} footer{flex-direction:column;} }
+  @media (max-width:600px){ .wrap{padding:40px 16px 64px;} section{margin-top:52px;} .rule{grid-template-columns:1fr;gap:6px;} .panel{padding:22px 18px;} footer{flex-direction:column;} }
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <div class="stamp">REV. 04 — DEMONSTRATION BUILD</div>
+  <div class="stamp">REV. 05 — DEMONSTRATION BUILD</div>
   <h1>The Buying Committee Router</h1>
-  <p class="subhead">A tool that reads a list of prospects and figures out, one by one, who's likely to actually make the decision versus who's just in the loop — then writes a first message suited to that role. Built to keep outreach personal at a volume that would normally take additional headcount to manage by hand.</p>
-  <p class="demo-tag">Genericized reconstruction for portfolio purposes. The role-classification, sequencing, and proof-point logic is real and mine; the seller, reference customers, and prospects below are fictional.</p>
+  <p class="subhead">A Claude skill that reads a prospect list and classifies each person twice: by the function their title owns, which decides what the message is about, and by their likely role on the buying committee, which decides how the message is delivered. It then matches a reference customer and writes a first message suited to that person.</p>
+  <p class="demo-tag">Genericized reconstruction for portfolio purposes. The classification, routing and proof-point logic is real and mine. The fictional seller is Northbridge, and the reference customers and prospects below are fictional.</p>
 
   <section>
     <div class="eyebrow">The problem</div>
-    <p>Tools like ZoomInfo, Apollo, and Sales Navigator are good at finding people who fit a target profile. They don't tell you which of those people actually makes the decision, which ones just influence it, and which ones have no real say — that part still happens by hand, one profile at a time.</p>
-    <p>That manual step is where scale actually breaks:</p>
+    <p>Tools like ZoomInfo, Apollo and Sales Navigator find people who fit a target profile. They don't tell the rep which of those people makes the decision, which ones influence it, and which have no real say. A rep still works that out by hand, one profile at a time.</p>
+    <p>That manual step is where outreach at volume breaks down:</p>
     <ul class="plain">
-      <li>Reviewing a hundred contacts one by one to figure out who's worth prioritizing takes real time, even for someone good at it.</li>
-      <li>Skipping that step and messaging everyone the same way gets weaker replies and wastes outreach on people who can't say yes anyway.</li>
+      <li>Reviewing a hundred contacts one by one takes real time, even for a rep who is good at it.</li>
+      <li>Skipping the review and messaging everyone the same way gets weaker replies and spends outreach on people who can't say yes.</li>
     </ul>
-    <p>This exists to remove that manual step. It takes an already-sourced list and applies the same rules every time to identify each person's likely role, flags the ones that need a second look, and writes a first message suited to that role — without needing additional headcount just to keep up with the review.</p>
+    <p>The Router takes an already-sourced list and applies the same rules to every person. It flags the people who need a second look and writes a first message for everyone else, so the review no longer needs extra headcount.</p>
   </section>
 
   <section>
     <div class="eyebrow">How it routes a prospect</div>
     <div class="diagram-panel">
-      <svg viewBox="0 0 960 760" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;" role="img" aria-label="Flow diagram of the buying-committee routing logic">
+      <svg viewBox="0 0 960 720" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;" role="img" aria-label="Flow diagram: a parsed title is checked for skip signals, then classified on two layers, function and buying-committee role, then matched to a reference customer before the pain angle, opener and output row">
         <defs>
           <pattern id="bpgrid" width="24" height="24" patternUnits="userSpaceOnUse">
             <path d="M 24 0 L 0 0 0 24" fill="none" stroke="var(--grid-line)" stroke-width="1"/>
@@ -91,60 +93,70 @@
             <path d="M0,0 L10,5 L0,10 z" fill="var(--accent-amber)"/>
           </marker>
         </defs>
-        <rect width="960" height="760" fill="url(#bpgrid)"/>
+        <rect width="960" height="720" fill="url(#bpgrid)"/>
 
-        <rect x="380" y="20" width="200" height="48" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/>
-        <text x="480" y="49" text-anchor="middle" font-family="var(--font-mono)" font-size="13" letter-spacing="0.05em" fill="var(--text-primary)">PROSPECT INPUT</text>
-        <line x1="480" y1="68" x2="480" y2="106" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <rect x="380" y="20" width="200" height="44" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/>
+        <text x="480" y="47" text-anchor="middle" font-family="var(--font-mono)" font-size="13" letter-spacing="0.05em" fill="var(--text-primary)">PROSPECT INPUT</text>
+        <line x1="480" y1="64" x2="480" y2="90" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
 
-        <rect x="380" y="110" width="200" height="48" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/>
-        <text x="480" y="139" text-anchor="middle" font-family="var(--font-mono)" font-size="13" letter-spacing="0.05em" fill="var(--text-primary)">TITLE PARSED</text>
-        <line x1="480" y1="158" x2="480" y2="181" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <rect x="380" y="92" width="200" height="44" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/>
+        <text x="480" y="119" text-anchor="middle" font-family="var(--font-mono)" font-size="13" letter-spacing="0.05em" fill="var(--text-primary)">TITLE PARSED</text>
+        <line x1="480" y1="136" x2="480" y2="162" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
 
-        <polygon points="480,182 592,228 480,274 368,228" fill="var(--navy-panel-2)" stroke="var(--accent-amber-line)" stroke-width="1.5"/>
-        <text x="480" y="223" text-anchor="middle" font-family="var(--font-mono)" font-size="11.5" fill="var(--text-primary)">SENIOR LEADERSHIP</text>
-        <text x="480" y="238" text-anchor="middle" font-family="var(--font-mono)" font-size="11.5" fill="var(--text-primary)">TITLE?</text>
+        <polygon points="480,164 600,214 480,264 360,214" fill="var(--navy-panel-2)" stroke="var(--accent-amber-line)" stroke-width="1.5"/>
+        <text x="480" y="210" text-anchor="middle" font-family="var(--font-mono)" font-size="11.5" fill="var(--text-primary)">SKIP SIGNAL</text>
+        <text x="480" y="225" text-anchor="middle" font-family="var(--font-mono)" font-size="11.5" fill="var(--text-primary)">IN THE TITLE?</text>
 
-        <line x1="392" y1="242" x2="270" y2="316" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
-        <text x="300" y="280" font-family="var(--font-mono)" font-size="11" fill="var(--accent-amber)">YES</text>
-        <rect x="170" y="320" width="200" height="60" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/>
-        <text x="270" y="346" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" letter-spacing="0.03em" fill="var(--text-primary)">ECONOMIC BUYER</text>
-        <text x="270" y="363" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-secondary)">/ EXEC SPONSOR</text>
+        <line x1="600" y1="214" x2="676" y2="214" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <text x="626" y="206" font-family="var(--font-mono)" font-size="11" fill="var(--accent-amber)">YES</text>
+        <rect x="680" y="186" width="240" height="56" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/>
+        <text x="800" y="208" text-anchor="middle" font-family="var(--font-mono)" font-size="12" letter-spacing="0.04em" fill="var(--text-primary)">FLAGGED, KEPT ON LIST</text>
+        <text x="800" y="226" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">no clear fit · short line only</text>
 
-        <line x1="568" y1="242" x2="690" y2="316" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
-        <text x="640" y="280" font-family="var(--font-mono)" font-size="11" fill="var(--accent-amber)">NO</text>
-        <rect x="550" y="320" width="280" height="72" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/>
-        <text x="690" y="345" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" letter-spacing="0.04em" fill="var(--text-primary)">ROLE MATCH</text>
-        <text x="690" y="366" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-secondary)">CHAMPION · END USER</text>
-        <text x="690" y="381" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-secondary)">TECHNICAL EVALUATOR</text>
+        <line x1="430" y1="244" x2="260" y2="314" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <line x1="530" y1="244" x2="700" y2="314" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <text x="492" y="284" font-family="var(--font-mono)" font-size="11" fill="var(--accent-amber)">NO</text>
 
-        <line x1="270" y1="380" x2="480" y2="466" stroke="var(--accent-amber-line)" stroke-width="1.5"/>
-        <line x1="690" y1="392" x2="480" y2="466" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <rect x="90" y="316" width="340" height="96" rx="4" fill="var(--navy-panel-2)" stroke="var(--accent-amber-line)"/>
+        <text x="260" y="340" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" letter-spacing="0.04em" fill="var(--text-primary)">FUNCTION LAYER</text>
+        <text x="260" y="359" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">decides what the message is about</text>
+        <text x="260" y="375" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">title keywords in a fixed order</text>
+        <text x="260" y="391" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">C-suite and founders → Executive</text>
 
-        <rect x="350" y="470" width="260" height="58" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/>
-        <text x="480" y="494" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" letter-spacing="0.04em" fill="var(--text-primary)">PROOF POINT MATCH</text>
-        <text x="480" y="513" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-secondary)">direct vertical → adjacent fallback</text>
+        <rect x="530" y="316" width="340" height="96" rx="4" fill="var(--navy-panel-2)" stroke="var(--accent-amber-line)"/>
+        <text x="700" y="340" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" letter-spacing="0.04em" fill="var(--text-primary)">BUYING-COMMITTEE ROLE</text>
+        <text x="700" y="359" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">decides how the message is delivered</text>
+        <text x="700" y="375" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">a starting guess plus the question</text>
+        <text x="700" y="391" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">a rep asks to confirm it</text>
 
-        <line x1="610" y1="499" x2="700" y2="480" stroke="var(--grid-line-strong)" stroke-width="1" stroke-dasharray="3,3"/>
-        <text x="705" y="483" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-muted)">Economic Buyer: pain angle</text>
-        <text x="705" y="496" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-muted)">becomes a strategic reframe</text>
+        <text x="90" y="434" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-muted)">Ambiguous title (no clean keyword): flagged for a person to confirm.</text>
 
-        <line x1="350" y1="499" x2="255" y2="480" stroke="var(--grid-line-strong)" stroke-width="1" stroke-dasharray="3,3"/>
-        <text x="15" y="483" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-muted)">Weak fit → flagged, routed</text>
-        <text x="15" y="496" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-muted)">to a low-touch fallback</text>
+        <line x1="260" y1="412" x2="460" y2="476" stroke="var(--accent-amber-line)" stroke-width="1.5"/>
+        <line x1="700" y1="412" x2="500" y2="476" stroke="var(--accent-amber-line)" stroke-width="1.5"/>
+        <line x1="480" y1="470" x2="480" y2="476" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
 
-        <line x1="480" y1="528" x2="480" y2="556" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <rect x="350" y="478" width="260" height="58" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/>
+        <text x="480" y="502" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" letter-spacing="0.04em" fill="var(--text-primary)">REFERENCE CUSTOMER</text>
+        <text x="480" y="521" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-secondary)">same category first · size breaks ties</text>
+        <line x1="610" y1="507" x2="660" y2="507" stroke="var(--grid-line-strong)" stroke-width="1" stroke-dasharray="3,3"/>
+        <text x="666" y="503" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-muted)">no category fit: describe the</text>
+        <text x="666" y="516" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-muted)">category and name no customer</text>
+        <line x1="480" y1="536" x2="480" y2="562" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
 
-        <rect x="350" y="560" width="260" height="50" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/>
-        <text x="480" y="590" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" letter-spacing="0.03em" fill="var(--text-primary)">PAIN ANGLE + OPENER</text>
-
-        <line x1="480" y1="610" x2="480" y2="638" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <rect x="350" y="564" width="260" height="50" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/>
+        <text x="480" y="594" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" letter-spacing="0.03em" fill="var(--text-primary)">PAIN ANGLE + OPENER</text>
+        <line x1="350" y1="589" x2="300" y2="589" stroke="var(--grid-line-strong)" stroke-width="1" stroke-dasharray="3,3"/>
+        <text x="294" y="585" text-anchor="end" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-muted)">Economic Buyer or Executive:</text>
+        <text x="294" y="598" text-anchor="end" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-muted)">the pain angle is a reframe</text>
+        <line x1="480" y1="614" x2="480" y2="640" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
 
         <rect x="350" y="642" width="260" height="50" rx="4" fill="var(--accent-amber-dim)" stroke="var(--accent-amber-line)"/>
         <text x="480" y="672" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" letter-spacing="0.04em" fill="var(--accent-amber)">STRUCTURED OUTPUT ROW</text>
+        <line x1="610" y1="667" x2="660" y2="667" stroke="var(--grid-line-strong)" stroke-width="1" stroke-dasharray="3,3"/>
+        <text x="666" y="663" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-muted)">contacts at one company also</text>
+        <text x="666" y="676" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-muted)">get a sequencing plan (rule 08)</text>
       </svg>
-      <div class="diagram-caption">the same decision path every prospect runs through, regardless of vertical or list size</div>
-      <div class="diagram-caption">role assignments are hypotheses to validate in discovery, not confirmed facts — see rule 01. contacts sharing a company also generate a sequencing plan — see rule 04.</div>
+      <div class="diagram-caption">every title runs the same path; the two layers are set independently, so a change in one never forces a rewrite of the other</div>
     </div>
   </section>
 
@@ -155,54 +167,79 @@
         <div class="rule">
           <div class="rule-num">01</div>
           <div>
-            <div class="rule-title">Title sets a starting guess, not a confirmed fact</div>
-            <ul>
-              <li>True C-suite titles (CEO, CFO, Founder, and similar) are marked as Economic Buyer.</li>
-              <li>VP, SVP, and EVP titles are marked as Executive Sponsor.</li>
-              <li>Directors and Heads in the relevant function are marked as Champion.</li>
-              <li>Individual contributors in that function are marked as End User.</li>
-              <li>IT, Security, Ops, and Procurement titles are marked as Technical Evaluator, regardless of level — who evaluates a tool doesn't scale with seniority the way who approves the budget does.</li>
-            </ul>
-            <p>Every role assignment comes with the specific question a rep should ask to actually confirm it. A title is a strong guess, not proof — MEDDIC discipline exists specifically to stop people from treating a guess as settled fact.</p>
+            <div class="rule-title">Titles with no path to a decision are flagged first</div>
+            <p>Before any other check, the Router looks for skip signals in the title: QA or quality-control roles, consultants, contractors and freelancers (people outside the company who rarely hold decision authority), and titles with no plausible connection to what the seller offers. These contacts stay on the list with a "no clear fit" flag instead of disappearing, because leadership sometimes wants a weak-fit contact reached anyway.</p>
           </div>
         </div>
         <div class="rule">
           <div class="rule-num">02</div>
           <div>
-            <div class="rule-title">Use the closest matching reference customer, not just the same industry label</div>
-            <p>First, look for a reference customer in the exact same industry. If there isn't a good one, use the closest match instead — a company of a similar size, or one that sells in a similar way — rather than picking any company in the same industry just because the label matches.</p>
+            <div class="rule-title">Two independent layers classify every contact</div>
+            <p>The function layer decides what the message is about: the problem, the proof point and the result it speaks to. The buying-committee layer decides how the message is delivered: how formal it is, how often it follows up, and which channel it uses. The two are set separately, so changing a contact's role never changes the content of their message, and changing the content never changes the delivery.</p>
           </div>
         </div>
         <div class="rule">
           <div class="rule-num">03</div>
           <div>
-            <div class="rule-title">Weak fits get flagged, and they actually get treated differently</div>
-            <p>Weak fits still show up on the list, clearly flagged — but they get a short, simple line instead of a fully written message. A flag that doesn't change what happens next is just decoration. This one does change it: less effort goes toward contacts unlikely to matter, so more time goes toward the ones who do.</p>
+            <div class="rule-title">The function layer reads title keywords in a fixed order</div>
+            <p>The seller defines its functions. For a partnerships marketplace like the fictional Loopline, there are five: Affiliate, Partnerships, Retention, Growth, and Executive / Founder. The Router checks each title against keywords in a fixed order, and the first match wins:</p>
+            <ol>
+              <li>Founders, chairs and C-suite titles route to Executive / Founder. The chief marketing officer is the one exception: that seat routes to Growth with executive framing, because every other function rolls up to it.</li>
+              <li>"Affiliate" or "Influencer" routes to Affiliate. This check runs first because titles like "Affiliate &amp; Partnership Manager" contain both words.</li>
+              <li>"Partnerships", "Business Development" or "Co-marketing" routes to Partnerships.</li>
+              <li>"Retention", "Lifecycle" or "Subscriber Engagement" routes to Retention.</li>
+              <li>"Growth" routes to Growth. Ecommerce titles and general marketing titles with no other keyword also default to Growth, since broad marketing leaders usually own acquisition.</li>
+            </ol>
+            <p>Seniority never changes the function: a VP of Growth gets growth messaging. The persona detail behind each function (the number each person reports and the words they use) lives on <a class="inline" href="beyond-the-battlecard.html">Beyond the Battlecard</a>.</p>
           </div>
         </div>
         <div class="rule">
           <div class="rule-num">04</div>
           <div>
-            <div class="rule-title">People at the same company get sequenced together, not scored one by one</div>
-            <p>When two or more people from the same company are on the list, they're not treated as separate, unrelated contacts. The system recommends who to reach out to first — because some roles are better positioned to share useful information early, and that information makes the message to the next person sharper.</p>
+            <div class="rule-title">The buying-committee role is a starting guess with a question attached</div>
+            <ul>
+              <li>True C-suite titles (CEO, CFO, founder and similar) are marked Economic Buyer.</li>
+              <li>VP, SVP and EVP titles are marked Executive Sponsor.</li>
+              <li>Directors and heads of the relevant function are marked Champion.</li>
+              <li>Individual contributors in that function are marked End User.</li>
+              <li>IT, security, operations and procurement titles are marked Technical Evaluator at any level, because who evaluates a tool doesn't scale with seniority the way budget approval does.</li>
+            </ul>
+            <p>Every role comes with the question a rep should ask to confirm it. A title is a strong guess, and MEDDIC discipline exists to stop reps from treating a guess as a confirmed fact.</p>
           </div>
         </div>
         <div class="rule">
           <div class="rule-num">05</div>
           <div>
-            <div class="rule-title">Output is a table, ready to use immediately</div>
-            <p>The output is a table, not a paragraph — built to drop straight into a CRM or outreach tool with no extra formatting step. Role, proof point, pain angle, and opening message each get their own column.</p>
+            <div class="rule-title">Ambiguous titles are flagged for a person to decide</div>
+            <p>Some titles have no clean keyword, such as "Campaigns Manager", or point two ways, such as a merchandising director with "brand partnerships" at the end. The Router uses company context to make its best assignment and marks it as worth confirming. It never forces a default silently.</p>
           </div>
         </div>
         <div class="rule">
           <div class="rule-num">06</div>
           <div>
-            <div class="rule-title">Pull live signals when the list is worth the extra time</div>
-            <ul>
-              <li>Not every prospect needs research, but the system can look one up — recent LinkedIn posts, company news, press releases.</li>
-              <li>When it finds something real and current, that shapes the opening line instead of using a generic one.</li>
-              <li>When it doesn't find anything useful, it says so honestly and falls back to the role-based approach rather than making something up.</li>
-            </ul>
+            <div class="rule-title">Reference customers are matched by category first</div>
+            <p>The Router looks for a reference customer in the prospect's own category and uses company size only to break ties. An adjacent category counts only when the buyer would see that customer as a near neighbor. One strong reference is better than two weak ones, so the Router never adds a second name to fill space. When no customer fits, the message describes the category ("other subscription fitness brands") and names no one.</p>
+          </div>
+        </div>
+        <div class="rule">
+          <div class="rule-num">07</div>
+          <div>
+            <div class="rule-title">Weak fits get a short line instead of a full message</div>
+            <p>Flagged contacts still appear in the output, but they get one short, simple line, or a note asking to be pointed to the right person. Less effort goes to contacts unlikely to matter, so more of it goes to the ones who do.</p>
+          </div>
+        </div>
+        <div class="rule">
+          <div class="rule-num">08</div>
+          <div>
+            <div class="rule-title">People at the same company are sequenced together</div>
+            <p>When two or more people from one company are on the list, the Router recommends who to contact first. The lower-authority contact usually goes first, because they can share context that sharpens the message to the next person. The timing patterns for this live on <a class="inline" href="the-campaign-decision.html">The Campaign Decision</a>.</p>
+          </div>
+        </div>
+        <div class="rule">
+          <div class="rule-num">09</div>
+          <div>
+            <div class="rule-title">The output is a table a rep can use immediately</div>
+            <p>Each contact gets one row with separate columns for function, role, reference customer, pain angle and opener, ready to drop into a CRM or outreach tool without reformatting. Whether the opener comes from live research or a template is a question the rep answers for every batch, as described on The Campaign Decision.</p>
           </div>
         </div>
       </div>
@@ -211,24 +248,24 @@
 
   <section>
     <div class="eyebrow">Why this matters</div>
-    <p>A skilled rep makes this judgment call naturally, prospect by prospect. This turns that same judgment into a rule set that works the same way at 5 prospects or 500 — the quality doesn't drop as the list gets longer, which is usually exactly where manual personalization falls apart.</p>
+    <p>A skilled rep makes these calls naturally, prospect by prospect. The Router turns the same judgment into a rule set that works the same way for 5 prospects or 500, so the quality of the first message holds up as the list grows. Flagged and ambiguous titles still reach a person, so the rules never quietly drop someone a rep would have kept.</p>
   </section>
 
   <section>
     <div class="eyebrow">Where this stops</div>
-    <p>This identifies who someone likely is on the deal — it doesn't try to guess what they're currently thinking, and it doesn't replace an actual conversation. MEDDIC's Decision Criteria and Decision Process, for example, can only be confirmed by talking to the prospect directly; no title-based or research-based system should claim to know those in advance, and this one doesn't try.</p>
-    <p>A future version could get sharper with use over time — tracking which proof points and reframes actually get replies, instead of staying static.</p>
+    <p>The Router identifies who someone likely is on the deal. It doesn't guess what they are thinking, and it doesn't replace a conversation. MEDDIC's decision criteria and decision process can only be confirmed by talking to the prospect, and the Router makes no claim about them.</p>
+    <p>The Router writes the first line. The rules for the full message live on <a class="inline" href="beyond-the-battlecard.html">Beyond the Battlecard</a>, and the decision between one message and a full campaign lives on <a class="inline" href="the-campaign-decision.html">The Campaign Decision</a>.</p>
   </section>
 
   <section>
     <div class="eyebrow">Example output</div>
     <h2>Same rules, applied to a sample batch</h2>
-    <p>A static example, not a live tool — this is exactly what the rules above produce when run against a small fictional batch, including the account-level sequencing note. Three of the five prospects share a company on purpose, to show that behavior directly.</p>
+    <p>This static example shows what the rules produce for a small fictional batch selling Northbridge's software, including the sequencing note for one account. Three of the five prospects share a company on purpose, to show that behavior.</p>
     <div class="panel">
       <div class="account-plans">
         <div class="sequence-card">
           <div class="sequence-company">Ironbridge Fabrication — suggested sequence</div>
-          <div class="sequence-text">Start with Sam Okafor (End User) to understand day-to-day friction firsthand, loop in Ravi Patel (Technical Evaluator) once there's something concrete to review, and bring Elena Cross (Executive Sponsor) in last with both perspectives already in hand rather than a cold pitch.</div>
+          <div class="sequence-text">Start with Sam Okafor (End User) to learn about day-to-day friction firsthand, bring in Ravi Patel (Technical Evaluator) once there is something concrete to review, and contact Elena Cross (Executive Sponsor) last, with both perspectives in hand.</div>
         </div>
       </div>
       <div class="result-wrap">

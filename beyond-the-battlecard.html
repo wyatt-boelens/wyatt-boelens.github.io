@@ -31,17 +31,18 @@
   section{margin-top:72px;}
   .eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent-amber);margin-bottom:14px;display:flex;align-items:center;gap:10px;}
   .eyebrow::after{content:'';flex:1;height:1px;background:var(--grid-line-strong);}
-  h2{font-family:var(--font-display);font-size:24px;font-weight:600;margin:0 0 18px;color:var(--text-primary);}
-  h3{font-family:var(--font-display);font-size:17px;font-weight:600;margin:0 0 10px;color:var(--text-primary);}
   p{color:var(--text-secondary);font-size:16.5px;margin:0 0 14px;} p:last-child{margin-bottom:0;}
+  a.inline{color:var(--accent-amber);text-decoration:none;border-bottom:1px solid var(--accent-amber-line);}
+  a.inline:hover{border-bottom-color:var(--accent-amber);}
   .panel{background:var(--navy-panel);border:1px solid var(--border-subtle);border-radius:6px;padding:28px 30px;}
+  .diagram-panel{background:var(--navy-panel);border:1px solid var(--border-subtle);border-radius:6px;padding:20px 12px 8px;overflow-x:auto;}
+  .diagram-caption{font-family:var(--font-mono);font-size:11.5px;color:var(--text-muted);text-align:center;margin-top:8px;letter-spacing:0.03em;}
   .rules{display:flex;flex-direction:column;gap:0;}
   .rule{display:grid;grid-template-columns:64px 1fr;gap:20px;padding:22px 0;border-top:1px solid var(--border-subtle);}
   .rule:first-child{border-top:none;padding-top:0;}
   .rule-num{font-family:var(--font-mono);font-size:13px;color:var(--accent-amber);padding-top:2px;}
   .rule-title{font-family:var(--font-display);font-size:16.5px;font-weight:600;color:var(--text-primary);margin-bottom:6px;letter-spacing:0.01em;}
   .rule p{font-size:15.5px;margin-bottom:0;}
-  .callout{border:1px dashed var(--border-subtle);background:transparent;border-radius:6px;padding:18px 22px;font-family:var(--font-mono);font-size:13px;color:var(--text-muted);font-style:italic;margin-top:20px;}
 
   .compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px;}
   .compare-col{border-radius:6px;padding:18px 20px;}
@@ -51,7 +52,12 @@
   .compare-bad .compare-label{color:#E38A6E;}
   .compare-good .compare-label{color:var(--accent-amber);}
   .compare-line{font-family:var(--font-mono);font-size:13.5px;color:var(--text-primary);line-height:1.6;}
-  @media (max-width:600px){ .compare{grid-template-columns:1fr;} }
+
+  .personas{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:8px;}
+  .persona{background:var(--navy-panel-2);border:1px solid var(--border-subtle);border-radius:6px;padding:18px 20px;}
+  .persona-name{font-family:var(--font-mono);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent-amber);margin-bottom:8px;}
+  .persona p{font-size:14.5px;line-height:1.55;margin:0 0 8px;} .persona p:last-child{margin-bottom:0;}
+  .persona .kpi{font-family:var(--font-mono);font-size:12.5px;color:var(--text-primary);}
 
   .dna-card{background:var(--navy-panel-2);border:1px solid var(--border-subtle);border-radius:6px;padding:22px 24px;margin-top:14px;}
   .dna-label{font-family:var(--font-mono);font-size:10.5px;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent-amber);margin-bottom:8px;}
@@ -59,7 +65,7 @@
   .dna-card + .dna-card{margin-top:12px;}
 
   footer{margin-top:88px;padding-top:24px;border-top:1px solid var(--border-subtle);font-family:var(--font-mono);font-size:12px;color:var(--text-muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
-  @media (max-width:600px){ .wrap{padding:40px 16px 64px;} section{margin-top:52px;} .rule{grid-template-columns:1fr;gap:6px;} footer{flex-direction:column;} }
+  @media (max-width:600px){ .wrap{padding:40px 16px 64px;} section{margin-top:52px;} .rule{grid-template-columns:1fr;gap:6px;} .compare{grid-template-columns:1fr;} .panel{padding:22px 18px;} footer{flex-direction:column;} }
 </style>
 </head>
 <body>
@@ -67,13 +73,98 @@
 
   <div class="stamp">CASE STUDY — GTM RESEARCH METHODOLOGY</div>
   <h1>Beyond the Battlecard</h1>
-  <p class="subhead">A framework for building outreach copy that sounds like it was written by someone who's actually sat in the prospect's seat — not just read a one-page battlecard about it.</p>
-  <p class="demo-tag">Genericized for portfolio purposes. The seven-part framework and the quality-bar principles below are real and mine. The worked example is freshly written for this page — not a copy of any real, proven line, since publishing those verbatim would mean giving away an earned asset, not just removing a company name.</p>
+  <p class="subhead">A framework for writing outreach copy that reads as if the writer has worked in the prospect's role. It starts from a detailed profile of each persona, builds every cold email from four fixed sentences, checks each claim against a set of accuracy rules, and reads every draft back through the persona's own skepticism before it ships.</p>
+  <p class="demo-tag">Genericized for portfolio purposes. The seven-part framework, the email structure and the accuracy rules are real and mine. The fictional seller is Loopline, a subscription marketplace where subscribers of one brand get perks from partner brands. The worked example was written for this page; the real lines tested with prospects stay private.</p>
 
   <section>
     <div class="eyebrow">The problem</div>
-    <p>A standard ICP battlecard gives you goals and pains at a glance — enough to write something that's technically relevant. It's rarely enough to write something that reads as though the writer actually understands the job. Most outreach that gets ignored isn't wrong, exactly, it's just generic: it could have been sent to five other titles without changing a word.</p>
-    <p>The gap between "relevant" and "sounds like an insider" isn't effort, it's specificity — the exact number someone reports upward, the word choice that signals fluency versus the word choice that flags a vendor, the objection they've actually heard a dozen times and the honest (not deflected) answer to it.</p>
+    <p>A standard ICP battlecard lists each persona's goals and pains on one page. That is enough to write something relevant and rarely enough to write something that sounds like it came from inside the job. Most ignored outreach is accurate and generic: it could go to five other titles without changing a word.</p>
+    <p>Copy that sounds like an insider comes from specific details: the exact number a person reports upward, the words that signal fluency in their job, and the objection they have heard a dozen times along with an honest answer to it. A second problem appears once those details are in place. A confident line about a prospect's news can overstate what anyone actually knows, and a single overstated claim costs more trust than a plain sentence would.</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">How a draft becomes an email</div>
+    <div class="diagram-panel">
+      <svg viewBox="0 0 960 690" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;" role="img" aria-label="Diagram: a persona routed by the Router feeds a persona profile, a four-sentence draft, accuracy rules, a pressure test that loops back to revise, two quality tests, then a ready email; beside it, the four sentences of the email">
+        <defs>
+          <pattern id="bpgrid" width="24" height="24" patternUnits="userSpaceOnUse">
+            <path d="M 24 0 L 0 0 0 24" fill="none" stroke="var(--grid-line)" stroke-width="1"/>
+          </pattern>
+          <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="var(--accent-amber)"/>
+          </marker>
+        </defs>
+        <rect width="960" height="690" fill="url(#bpgrid)"/>
+
+        <rect x="70" y="20" width="260" height="50" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/>
+        <text x="200" y="42" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" letter-spacing="0.04em" fill="var(--text-primary)">PERSONA ROUTED</text>
+        <text x="200" y="59" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">function from the Router</text>
+        <line x1="200" y1="70" x2="200" y2="94" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+        <rect x="70" y="96" width="260" height="66" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/>
+        <text x="200" y="118" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" letter-spacing="0.04em" fill="var(--text-primary)">PERSONA PROFILE</text>
+        <text x="200" y="136" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">KPI · jargon · value</text>
+        <text x="200" y="151" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">objections with honest answers</text>
+        <line x1="200" y1="162" x2="200" y2="186" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+        <rect x="70" y="188" width="260" height="50" rx="4" fill="var(--navy-panel-2)" stroke="var(--accent-amber-line)"/>
+        <text x="200" y="210" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" letter-spacing="0.04em" fill="var(--text-primary)">FOUR-SENTENCE DRAFT</text>
+        <text x="200" y="227" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">plus a 1–3 word subject</text>
+        <line x1="200" y1="238" x2="200" y2="262" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+        <rect x="70" y="264" width="260" height="50" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/>
+        <text x="200" y="286" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" letter-spacing="0.04em" fill="var(--text-primary)">ACCURACY RULES</text>
+        <text x="200" y="303" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">credit, sources, units, time claims</text>
+        <line x1="200" y1="314" x2="200" y2="338" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+        <polygon points="200,340 310,392 200,444 90,392" fill="var(--navy-panel-2)" stroke="var(--accent-amber-line)" stroke-width="1.5"/>
+        <text x="200" y="388" text-anchor="middle" font-family="var(--font-mono)" font-size="11.5" fill="var(--text-primary)">SURVIVES A</text>
+        <text x="200" y="403" text-anchor="middle" font-family="var(--font-mono)" font-size="11.5" fill="var(--text-primary)">SKEPTICAL READ?</text>
+        <path d="M 90 392 L 40 392 L 40 213 L 66 213" fill="none" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <text x="46" y="384" font-family="var(--font-mono)" font-size="10.5" fill="var(--accent-amber)">NO</text>
+        <text x="26" y="300" font-family="var(--font-mono)" font-size="10" fill="var(--text-muted)" transform="rotate(-90 26 300)" text-anchor="middle">revise · two passes at most</text>
+
+        <line x1="200" y1="444" x2="200" y2="476" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <text x="210" y="464" font-family="var(--font-mono)" font-size="11" fill="var(--accent-amber)">YES</text>
+
+        <rect x="70" y="478" width="260" height="66" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/>
+        <text x="200" y="500" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" letter-spacing="0.04em" fill="var(--text-primary)">TWO QUALITY TESTS</text>
+        <text x="200" y="518" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">only this role? would it matter</text>
+        <text x="200" y="533" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--text-secondary)">if they didn't know the sender?</text>
+        <line x1="200" y1="544" x2="200" y2="568" stroke="var(--accent-amber-line)" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+        <rect x="70" y="570" width="260" height="50" rx="4" fill="var(--accent-amber-dim)" stroke="var(--accent-amber-line)"/>
+        <text x="200" y="600" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" letter-spacing="0.04em" fill="var(--accent-amber)">READY FOR THE REP</text>
+
+        <line x1="330" y1="213" x2="418" y2="213" stroke="var(--grid-line-strong)" stroke-width="1" stroke-dasharray="3,3" marker-end="url(#arrow)"/>
+
+        <rect x="420" y="96" width="500" height="448" rx="4" fill="var(--navy-panel-2)" stroke="var(--border-subtle)"/>
+        <text x="440" y="122" font-family="var(--font-mono)" font-size="11" letter-spacing="0.1em" fill="var(--text-muted)">ONE COLD EMAIL</text>
+        <rect x="440" y="134" width="460" height="30" rx="3" fill="none" stroke="var(--grid-line-strong)" stroke-dasharray="4,3"/>
+        <text x="456" y="154" font-family="var(--font-mono)" font-size="11" fill="var(--text-secondary)">SUBJECT · one to three words, no names</text>
+
+        <rect x="440" y="176" width="460" height="78" rx="3" fill="var(--accent-amber-dim)" stroke="var(--accent-amber-line)"/>
+        <text x="456" y="198" font-family="var(--font-mono)" font-size="12" fill="var(--accent-amber)">1 · RELEVANCE</text>
+        <text x="456" y="218" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-secondary)">a peer brand in their category, or a real,</text>
+        <text x="456" y="233" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-secondary)">current trigger (never a funding round)</text>
+
+        <rect x="440" y="264" width="460" height="78" rx="3" fill="var(--accent-amber-dim)" stroke="var(--accent-amber-line)"/>
+        <text x="456" y="286" font-family="var(--font-mono)" font-size="12" fill="var(--accent-amber)">2 · PROBLEM</text>
+        <text x="456" y="306" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-secondary)">one specific problem in their KPI, written in</text>
+        <text x="456" y="321" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-secondary)">the third person, naming what it limits</text>
+
+        <rect x="440" y="352" width="460" height="78" rx="3" fill="var(--accent-amber-dim)" stroke="var(--accent-amber-line)"/>
+        <text x="456" y="374" font-family="var(--font-mono)" font-size="12" fill="var(--accent-amber)">3 · SOLUTION AND RESULT</text>
+        <text x="456" y="394" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-secondary)">what Loopline does, the hook brand, and a result</text>
+        <text x="456" y="409" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-secondary)">in their KPI · two sentences at most, no questions</text>
+
+        <rect x="440" y="440" width="460" height="78" rx="3" fill="var(--accent-amber-dim)" stroke="var(--accent-amber-line)"/>
+        <text x="456" y="462" font-family="var(--font-mono)" font-size="12" fill="var(--accent-amber)">4 · ONE QUESTION</text>
+        <text x="456" y="482" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-secondary)">short and confident, tied to this email's job,</text>
+        <text x="456" y="497" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-secondary)">never repeated in the sequence, no meeting link</text>
+      </svg>
+      <div class="diagram-caption">the persona profile supplies the words; the four sentences supply the structure; the checks run before anything reaches the rep</div>
+    </div>
   </section>
 
   <section>
@@ -82,31 +173,90 @@
       <div class="rules">
         <div class="rule">
           <div class="rule-num">01</div>
-          <div><div class="rule-title">Avatar</div><p>A short sketch of the actual day-to-day and what's weighing on this person right now — not a job description, a lived-in situation.</p></div>
+          <div><div class="rule-title">Avatar</div><p>A short sketch of the person's day-to-day work and what is weighing on them right now, written as a situation they would recognize.</p></div>
         </div>
         <div class="rule">
           <div class="rule-num">02</div>
-          <div><div class="rule-title">The KPI they report upward</div><p>The specific number that defines "value" to them, precisely worded — precision here matters more than it sounds like it should.</p></div>
+          <div><div class="rule-title">The number they report upward</div><p>The specific metric that defines value for this person, worded exactly as they would say it. A small wording difference tells the reader whether the writer knows the job.</p></div>
         </div>
         <div class="rule">
           <div class="rule-num">03</div>
-          <div><div class="rule-title">Jargon</div><p>The words that signal "this person gets my job" versus the words that flag an outside vendor. Used directly, not paraphrased into safer, more generic language.</p></div>
+          <div><div class="rule-title">Jargon</div><p>The words that signal fluency in the job and the words that mark an outsider. The copy uses the insider words directly. Persona jargon is also a good source for one-to-three-word subject lines.</p></div>
         </div>
         <div class="rule">
           <div class="rule-num">04</div>
-          <div><div class="rule-title">How they define value</div><p>What actually lands for this specific seat — not a generic benefit statement that could apply to any role in the function.</p></div>
+          <div><div class="rule-title">How they define value</div><p>What actually lands for this seat, written for this persona specifically. A benefit that would fit any role in the function doesn't belong here.</p></div>
         </div>
         <div class="rule">
           <div class="rule-num">05</div>
-          <div><div class="rule-title">Objections, paired with honest answers</div><p>Real pushback this role actually raises, paired with a defensible response — not a deflection. If the honest answer requires data that isn't available, the rule is to flag that gap rather than invent a number to fill it.</p></div>
+          <div><div class="rule-title">Objections, paired with honest answers</div><p>Real pushback this role raises, each paired with a defensible answer. When an honest answer would need data that isn't on hand, Claude flags the gap and asks, instead of inventing a number.</p></div>
         </div>
         <div class="rule">
           <div class="rule-num">06</div>
-          <div><div class="rule-title">Anchor lines</div><p>Proven lines, tested in real conversations — the payoff of the first five sections, not a separate creative exercise bolted on top of them.</p></div>
+          <div><div class="rule-title">Anchor lines</div><p>Lines tested in real conversations, built from the first five parts. Anchor lines written as questions become statements in cold email and stay as questions for live calls and discovery.</p></div>
         </div>
         <div class="rule">
           <div class="rule-num">07</div>
-          <div><div class="rule-title">Pressure-test before delivery</div><p>A well-crafted line that doesn't anticipate the objection it's about to trigger is still flat-footed. Before anything gets delivered, it's read back as the persona would read it — genuinely skeptical — checked against the catalogued objections, and revised if it doesn't already preempt or productively invite the reaction it's walking into. One pass minimum, two at most; if the first pass finds nothing to tighten, that's the answer, not a reason to force a second edit.</p></div>
+          <div><div class="rule-title">Pressure test before delivery</div><p>Before a draft is delivered, Claude reads it as the persona would, with real skepticism, and checks it against that persona's listed objections. If the line doesn't already answer or invite the reaction it will trigger, Claude revises it. One pass is the minimum and two the maximum; when the first pass finds nothing to tighten, the draft is done.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">The four-sentence email</div>
+    <p>Every cold email follows the same four sentences, and the persona profile supplies the words for each one.</p>
+    <div class="panel">
+      <div class="rules">
+        <div class="rule">
+          <div class="rule-num">S1</div>
+          <div><div class="rule-title">Relevance</div><p>One or two brands that are the prospect's peers, chosen by category first with size only as a tiebreaker, or a genuine current trigger. A funding announcement never counts as a trigger.</p></div>
+        </div>
+        <div class="rule">
+          <div class="rule-num">S2</div>
+          <div><div class="rule-title">Problem</div><p>One specific problem, written in the third person ("Retention leads at subscription brands tell us…") and never as an accusation. It uses the persona's metric and jargon, with numbers where possible.</p></div>
+        </div>
+        <div class="rule">
+          <div class="rule-num">S3</div>
+          <div><div class="rule-title">Solution and result</div><p>At most two sentences on what Loopline does, naming the hook brand the prospect's subscribers would reach, with the result stated in the persona's own metric. This sentence asks no questions.</p></div>
+        </div>
+        <div class="rule">
+          <div class="rule-num">S4</div>
+          <div><div class="rule-title">One question</div><p>Exactly one short question tied to that email's job, stated with confidence and never repeated within a sequence. Stock closers that invite a reflexive "no" are banned, and so is hedging like "if you're interested". Cold emails carry no meeting link and no sign-off line, because the email signature supplies it.</p></div>
+        </div>
+      </div>
+    </div>
+    <p style="margin-top:18px;">Every sentence has to be relevant or personalized, so self-introductions, statements of intent and apologies are cut. Each step of a sequence also has to include one fact about the company that no earlier step used (from a source dated within the last 12 months), what the problem costs them, and a real reason to act now.</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">Accuracy and clarity rules</div>
+    <p>These six rules were added in December 2026 after reviewing real drafts. They apply to every line, on every path.</p>
+    <div class="panel">
+      <div class="rules">
+        <div class="rule">
+          <div class="rule-num">A1</div>
+          <div><div class="rule-title">Congratulate the company; credit the person only with a source</div><p>Congratulating a company on its news is always fine. Crediting the reader for it ("the partnership you landed") needs a source that names them, such as a press release or their own post about their part. When the role is likely but unconfirmed, the copy congratulates the company and says nothing about the person's role. Claude records the confidence level (Confirmed, Likely or Unknown) and its evidence next to the fact.</p></div>
+        </div>
+        <div class="rule">
+          <div class="rule-num">A2</div>
+          <div><div class="rule-title">No unsourced claims about how their news happened</div><p>The copy never states how long a deal took or how it was built unless a source says so. For what is generally true, it uses "can" or "often" ("Flagship partnerships like that can take months to put together").</p></div>
+        </div>
+        <div class="rule">
+          <div class="rule-num">A3</div>
+          <div><div class="rule-title">Name what the problem limits</div><p>Every problem sentence names a unit: revenue, deals, members or time. Abstract lines with no unit, such as "caps what you can add", are cut.</p></div>
+        </div>
+        <div class="rule">
+          <div class="rule-num">A4</div>
+          <div><div class="rule-title">Introduce the product plainly</div><p>Loopline is introduced with a plain verb and an outcome, never with a metaphor.</p></div>
+        </div>
+        <div class="rule">
+          <div class="rule-num">A5</div>
+          <div><div class="rule-title">Each time claim matches its step</div><p>The one-time setup time and the time to add each new partner are separate claims, and the copy never merges them into one promise. When the copy contrasts Loopline with a prospect's flagship deal, it describes Loopline's side as partner brands or partner placements.</p></div>
+        </div>
+        <div class="rule">
+          <div class="rule-num">A6</div>
+          <div><div class="rule-title">One exclamation mark, on the congratulations line only</div><p>An exclamation mark is allowed once, on a line congratulating the company, and nowhere else.</p></div>
         </div>
       </div>
     </div>
@@ -114,7 +264,7 @@
 
   <section>
     <div class="eyebrow">The quality bar</div>
-    <p>One test decides whether a line is actually using the persona work or just referencing it: <strong style="color:var(--text-primary);">would this sentence only make sense to someone in this exact role, or could it apply to any job in the function?</strong> If the answer is the latter, the research didn't actually make it into the copy yet.</p>
+    <p>Two tests run on every line. The first asks whether the sentence would only make sense to someone in this exact role, or could apply to any job in the function; a line that fits any job hasn't used the persona work yet. The second asks whether the sentence would still matter to the reader if they didn't know the sender; a line that only matters because of who sent it gets cut.</p>
     <div class="compare">
       <div class="compare-col compare-bad">
         <div class="compare-label">Could apply to any marketing role</div>
@@ -122,61 +272,74 @@
       </div>
       <div class="compare-col compare-good">
         <div class="compare-label">Only makes sense to this exact seat</div>
-        <div class="compare-line">"Of the acquisition channels you've added this year, which ones are still pulling their weight instead of quietly fading?"</div>
+        <div class="compare-line">"Growth leads at subscription brands tell us each new paid channel lowers blended CAC for a quarter or two before competitors bid the price back up."</div>
       </div>
     </div>
   </section>
 
   <section>
-    <div class="eyebrow">Worked example — Growth Marketer</div>
-    <p>One persona, fully built out, for a fictional subscription-marketplace seller ("Loopline"):</p>
+    <div class="eyebrow">The five personas</div>
+    <p>The <a class="inline" href="buying-committee-router.html">Buying Committee Router</a> assigns each contact one of five personas. Each persona has its own full profile; this is the short version.</p>
+    <div class="personas">
+      <div class="persona"><div class="persona-name">Growth</div><p class="kpi">Reports blended CAC, CAC by channel, LTV:CAC</p><p>Owns the paid acquisition budget. Values a channel that works outside the paid-media auction, with a CAC effect they can put on a slide and defend.</p></div>
+      <div class="persona"><div class="persona-name">Affiliate</div><p class="kpi">Reports EPC, affiliate revenue, partner concentration</p><p>Owns the affiliate program. Values incremental demand from people outside the coupon and cashback pool, and less dependence on a few top partners.</p></div>
+      <div class="persona"><div class="persona-name">Retention</div><p class="kpi">Reports churn, renewal rate, LTV, margin lost to discounts</p><p>Owns lifecycle and churn. Values a reason to stay that adds value for the subscriber instead of cutting price, with no internal build.</p></div>
+      <div class="persona"><div class="persona-name">Partnerships</div><p class="kpi">Reports partner-attributed revenue, active partnerships, overhead per partnership</p><p>Runs several custom deals at once. Values distribution that stays live without relaunching or renegotiating, with results provable in paid-channel terms.</p></div>
+      <div class="persona"><div class="persona-name">Executive / Founder</div><p class="kpi">Reports blended CAC, LTV:CAC, payback, margin, exposure to paid-media costs</p><p>Owns the P&amp;L. Values growth that compounds instead of resetting each quarter, and an early position in a growing network.</p></div>
+    </div>
+    <p style="margin-top:18px;">Copy to any executive speaks to the whole picture (acquisition, retention and partner distribution in one channel), because every function Loopline sells to rolls up to that level. For a chief marketing officer, the copy leads with acquisition and then widens. Before leaning on a growth-story or margin framing, Claude confirms whether the company is venture-backed or bootstrapped. When a title doesn't fit any persona cleanly, Claude uses the nearest persona's angle and labels the line an improvisation.</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">Worked example: Growth Marketer</div>
+    <p>One persona, fully built out, for the fictional Loopline:</p>
 
     <div class="dna-card">
       <div class="dna-label">Avatar</div>
-      <p>Owns the paid acquisition budget and watches CAC weekly, sometimes daily mid-push. Has added two or three "new" channels in the past couple of years — each looked promising for a quarter, then CAC drifted back up as more competitors piled into the same auction. Dreads explaining to leadership why diversification didn't actually move the number.</p>
+      <p>Owns the paid acquisition budget and watches CAC weekly, sometimes daily during a push. Has added two or three new channels in the past couple of years. Each looked promising for a quarter, then CAC drifted back up as more competitors bid in the same auction. Dreads explaining to leadership why diversification didn't move the number.</p>
     </div>
     <div class="dna-card">
-      <div class="dna-label">KPI they report upward</div>
-      <p><strong style="color:var(--text-primary);">Blended CAC</strong> — not "average CAC." The distinction matters: blended signals someone thinking about the whole acquisition budget hitting the P&L, not one channel in isolation. Using the wrong term here is a quiet, immediate tell that the message came from outside the function.</p>
+      <div class="dna-label">The number they report upward</div>
+      <p>Blended CAC. "Blended" signals someone thinking about the whole acquisition budget as it reaches the P&amp;L, while "average CAC" sounds like one channel. Using the wrong term is an immediate sign the message came from outside the function.</p>
     </div>
     <div class="dna-card">
-      <div class="dna-label">Jargon (used directly, not softened)</div>
-      <p>Blended CAC, CAC payback period, channel mix, audience saturation, auction dynamics, channel diversification, plateauing. Avoid "marketing spend" — too broad, reads as though it includes brand/content budget rather than the specific paid-media line actually inflating.</p>
+      <div class="dna-label">Jargon</div>
+      <p>Blended CAC, CAC payback period, channel mix, audience saturation, auction dynamics, channel diversification, plateauing. "Marketing spend" is too broad, because it sounds like it includes brand and content budgets; "paid spend" names the line that is actually rising.</p>
     </div>
     <div class="dna-card">
       <div class="dna-label">How they define value</div>
-      <p>A channel that's structurally different from what they're already running — not another platform inside the same auction dynamic. Something with a quantifiable CAC impact they can put on a slide and defend without hand-waving.</p>
+      <p>A channel that works differently from the ones they already run, outside the same auction, with a CAC effect they can put on a slide and defend.</p>
     </div>
     <div class="dna-card">
-      <div class="dna-label">Objection + honest answer</div>
-      <p><strong style="color:var(--text-primary);">"Won't this just get crowded and expensive over time, like every other channel?"</strong><br>Fair pushback, and the honest answer has to actually engage with it: a channel with no bidding and no auction isn't structurally the same mechanism as paid media, which is the real reason it wouldn't erode the same way — not a marketing claim asserted without a mechanism behind it.</p>
+      <div class="dna-label">Objection and honest answer</div>
+      <p>"Won't this get crowded and expensive over time, like every other channel?" The honest answer engages with the mechanism: a channel with no bidding and no auction works differently from paid media, and that difference is the reason its cost doesn't climb the same way.</p>
     </div>
     <div class="dna-card">
       <div class="dna-label">First draft</div>
       <p>"Loopline gives you a growth channel that doesn't behave like a normal paid channel."</p>
     </div>
     <div class="dna-card">
-      <div class="dna-label">Pressure-test — read as this skeptical Growth Marketer</div>
-      <p>"Sure, but isn't that what everyone says about every new channel right before it gets crowded and expensive too?" The catalogued objection, and the draft doesn't actually preempt it — it asserts the outcome without naming the mechanism behind it.</p>
+      <div class="dna-label">Pressure test, read as this Growth Marketer</div>
+      <p>"Every new channel sounds like that right before it gets crowded and expensive." The draft names an outcome and gives no reason for it, so it walks straight into the objection it triggers.</p>
     </div>
     <div class="dna-card">
-      <div class="dna-label">Revised anchor line</div>
-      <p>"There's no bidding and no auction here — that's the actual mechanism that keeps this from eroding the way paid channels always do, not just a claim about the outcome."</p>
+      <div class="dna-label">Revised line</div>
+      <p>"Loopline has no bidding and no auction, so there is nothing for competitors to drive up as the channel grows."</p>
     </div>
     <div class="dna-card">
       <div class="dna-label">Objection check</div>
-      <p>Pressure-tested against: "won't this get crowded and expensive over time too." The original named the right outcome but not the reason for it — revised to lead with the structural mechanism (no auction), which is what actually survives a skeptical read. One pass was enough; a second pass found nothing further to tighten.</p>
+      <p>Tested against "won't this get crowded and expensive too." The revision leads with the mechanism, which holds up under a skeptical read. One pass was enough; a second pass found nothing to tighten.</p>
     </div>
   </section>
 
   <section>
     <div class="eyebrow">Why this matters</div>
-    <p>Generic outreach fails quietly — it doesn't bounce, it just doesn't land, and it's hard to tell the difference from the sending side. Building this level of specificity per role is slower than writing a single company-wide template, but it's the difference between copy that reads as informed and copy that reads as a mail merge with a name swapped in.</p>
+    <p>Generic outreach fails quietly: it doesn't bounce, it just goes unanswered, and the sender can't tell why. Building this level of detail per persona takes longer than writing one company-wide template. It produces copy that reads as informed, and the accuracy rules keep that copy from claiming more than the research showed.</p>
   </section>
 
   <section>
     <div class="eyebrow">Where this stops</div>
-    <p>This framework supplies content — the words, the angle, the objection handling. It doesn't own tone rules, sequence architecture, or CTA structure, which stay governed separately so persona-specific content never overrides house style. And when an honest answer to an objection would require real data that isn't on hand, the rule is to flag the gap explicitly rather than invent a number that sounds plausible — a persuasive-sounding fabrication is worse than an honest "I'd need to check."</p>
+    <p>This framework supplies the content of each message: the words, the angle and the objection handling. The decision between one message and a full campaign, the timing and the sequence structure live on <a class="inline" href="the-campaign-decision.html">The Campaign Decision</a>, and persona routing lives on the <a class="inline" href="buying-committee-router.html">Buying Committee Router</a>. When an honest answer to an objection would need data that isn't on hand, Claude flags the gap and asks, because a plausible-sounding invented number does more damage than an honest "I'd need to check."</p>
   </section>
 
   <footer>
