@@ -1,41 +1,80 @@
 # wyatt-boelens.github.io
 
-Wyatt Boelens's public GTM/RevOps systems portfolio, hosted on GitHub Pages. **This repository is public** — nothing confidential goes in it.
+Wyatt Boelens's public GTM-systems portfolio, hosted on GitHub Pages at https://wyatt-boelens.github.io/. **This repository is public.** Nothing confidential goes in it.
 
 ## What this is
 
-A collection of case studies demonstrating GTM systems design and AI-agent-building skills, aimed at RevOps / GTM-systems hiring managers. Each case study is a standalone HTML file. `index.html` is the homepage and links to all of them.
+A set of case studies that show GTM-systems design and AI-agent work to RevOps and GTM-systems hiring managers. Each case study is one standalone HTML file. `index.html` is the homepage and links to every page. Each page reconstructs a real system Wyatt built. The architecture, decision rules and reasoning are real. The companies, people and data are fictional.
 
-## CRITICAL — read before adding or editing anything
+## Privacy rules (read before adding or editing anything)
 
-Everything in this repo is genericized and fictional on purpose: fictional company names, fictional brand rosters, fictional prospect data. The real, confidential business logic these case studies are based on (real client/brand data, real classification rules tied to actual business context) lives in a **separate, personal, non-project Claude Code skills location** — never inside this repository. Before adding any new content here:
+The real business data behind these pages (client and brand names, contacts, sheet links, internal rules) stays in Wyatt's private files and never enters this repository.
 
-- Never paste in real client names, real brand rosters, or real business-specific logic from Wyatt's actual work.
-- Always use fictional companies/data, consistent with the existing case studies (see below).
-- If you're ever asked to "port a real skill into the portfolio," the correct move is to build a new genericized file here — not copy the real skill file in.
+- Use fictional companies, people, brands and data only. Reuse the fictional names already on the site before inventing new ones (see "Fictional names in use").
+- Never paste in a real client, brand, person, partner network, internal skill name, sheet or artifact link, list ID, or any email address other than Wkboelens@gmail.com. This applies to visible text, HTML comments, file names, alt text and commit messages.
+- When porting a real skill, write a new genericized version. Never copy the real skill file into this repo.
+- Never invent metrics or results. Where a page needs a number Wyatt doesn't have, use a dashed-border `.callout` box saying real numbers will replace the placeholder.
+- Apollo, Gmail, Google Sheets, Google Drive, Google Alerts, Claude, LinkedIn, Sales Navigator and ZoomInfo are public tools and fine to name.
+- A privacy denylist and a scanner live outside every repo, in Wyatt's local work folder (`privacy-denylist.txt` and `privacy-scan.ps1`). Run the scan on every changed file before showing an update.
+
+## Fictional names in use
+
+- Sellers: Loopline (the subscription marketplace), Northbridge (the B2B seller in the Router).
+- Companies: Ironbridge Fabrication, Foundry Metalworks, Crestpoint Capital, Anchor Trust, Fernwood Retail, Havenmark Co., Verdant Kitchen.
+- People: Elena Cross, Ravi Patel, Sam Okafor, Marcus Webb, Priya Nair.
+- Platforms: "Primary Platform" and "Secondary Platform" stand in for real affiliate networks.
 
 ## Design system (keep new pages visually consistent)
 
-All pages share one CSS design language — reuse these exact tokens for anything new:
+All pages share one CSS design language. Reuse these exact tokens for anything new:
 
 - **Palette**: deep navy background (`#0F1B2E`), navy panels (`#152640`, `#1B3050`), amber accent (`#E3A94A`), soft blue-white text (`#EAF0F8` primary, `#93A8CC` secondary, `#5E7397` muted).
-- **Fonts**: Space Grotesk (display/headings), Source Serif 4 (body text), IBM Plex Mono (labels, diagram text, technical annotations) — all loaded via Google Fonts `@import`.
-- **Motif**: a faint blueprint-style grid background (`background-size:32px 32px`), amber-highlighted architecture diagrams built in inline SVG, dashed-border `.callout` boxes for honest "placeholder" or scope-limitation notes.
-- **Structure per case study**: stamp/eyebrow → H1 + subhead → "the problem" → an SVG architecture diagram → numbered "architecture" rules → "why this matters" (with an honest metrics placeholder, not fabricated numbers) → "where this stops" (scope honesty) → footer.
+- **Fonts**: Space Grotesk (display and headings), Source Serif 4 (body text), IBM Plex Mono (labels, diagram text, technical annotations), all loaded with a Google Fonts `@import`.
+- **Motif**: a faint blueprint grid background (`background-size:32px 32px`), amber-highlighted architecture diagrams in inline SVG, and dashed-border `.callout` boxes for placeholders and scope notes.
+- **Structure per case study**: stamp → H1 and subhead → the problem → SVG architecture diagram → numbered architecture rules → why this matters → where this stops → footer.
+- One self-contained HTML file per page. CSS and JS inline, no build step, no dependencies other than Google Fonts.
 
-## Existing case studies
+## Writing rules for page copy
 
-1. **`buying-committee-router.html`** — "The Buying Committee Router." Genericized version of an ICP/persona routing skill, reframed in MEDDIC/buying-committee language (Economic Buyer, Champion, Technical Evaluator, etc.) so it reads as industry-agnostic. Static case study (diagram + rules + a static example output table). Fictional company: "Northbridge."
-2. **`two-speed-outreach-system.html`** — "The Two-Speed Outreach System." Genericized architecture case study (diagram + rules only) covering a mode-gate design (fast single-touch path vs. full multi-touch campaign path), a two-layer classification approach (function vs. authority), and an honest scored comparison table of the old system vs. the new one before committing to the rebuild.
-3. **`index.html`** — homepage, lists both case studies as cards linking out to the files above.
+- Plain, literal, complete sentences that state the point directly.
+- Don't set up a wrong version first in order to correct it.
+- Don't announce that something is important. Say the thing.
+- Make people the actors in sentences ("The rep approves each row").
+- Headers are plain topic labels.
+- No metaphors, no runs of sentence fragments, no bolded label followed by a colon as a sentence lead-in, no quotable closing line.
 
-## Open items (things that still need doing, not urgent)
+## Existing pages
 
-- Both `buying-committee-router.html` and `two-speed-outreach-system.html` have a placeholder `.callout` box under "Why this matters" — real metrics (volume processed, time saved, reply-rate deltas) should replace these once Wyatt has real numbers. Don't fabricate numbers to fill them.
-- Two more case studies were discussed but not yet built: one for a "brand activation" workflow skill, and one for a "persona DNA" messaging-psychology skill. Both would need the same genericization treatment as the two above before going in this repo.
+1. **`signal-prospecting-tool.html`**: The Signal Prospecting Tool. Showcases the public template at https://github.com/wyatt-boelens/signal-prospecting-tool (MIT licensed): the hit-to-task flow, the three parts (rules, Sheet, Apollo list), the Log columns, eight architecture rules, the ten hard stops and both run prompts.
+2. **`buying-committee-router.html`**: The Buying Committee Router. Classifies each prospect's likely buying-committee role from their title, matches a reference customer, sequences contacts at the same account, and writes a first message. Industry-agnostic framing. Fictional seller: Northbridge.
+3. **`the-campaign-decision.html`**: The Campaign Decision. Sits on top of the Router and decides whether a prospect needs one message or a multi-touch campaign, plus the trade-offs weighed before building it.
+4. **`brand-activation-workflow.html`** and **`skills/brand-activation-workflow/`**: Brand Activation Workflow. Displays a genericized Claude skill (fictional marketplace: Loopline) that turns demo notes into a follow-up email and two checklists. The skill source lives in `skills/brand-activation-workflow/SKILL.md` and `references/activation_process.md`.
+5. **`the-continuity-layer.html`**: The Continuity Layer. A daily pipeline prioritization rhythm that carries context from one day to the next, with the three-condition rule for "closed" and the guiding-logic section.
+6. **`beyond-the-battlecard.html`**: Beyond the Battlecard. A seven-part persona framework for outreach copy, with a pressure-test step and a worked Growth Marketer example.
+7. **`index.html`**: the homepage, one card per page above, newest or broadest first.
 
-## Working conventions
+## Open items (the remaining update plan)
 
-- One HTML file per case study, kebab-case filename, added as a new card in `index.html` when created.
-- Single-file HTML (CSS and JS inline, no build step, no external dependencies beyond Google Fonts).
-- Deploy is automatic via GitHub Pages once changes are pushed to `main` — no separate build/deploy command needed.
+- Update 2: Signal Prospecting Tool v1.1. A contact joins the touched list only after the send is confirmed in the rep's Gmail Sent folder. Update the template repo (SPEC, build script and template, prompts, README, CHANGELOG, v1.1 release), then this site's page.
+- Update 3: Brand Activation Workflow. Add the live-profile step (Step 3a) and any other logic changes to the skill source and the page.
+- Update 4: New page `collateral-builder.html` plus `skills/collateral-builder/SKILL.md`.
+- Update 6: Add a section on personalizing sequences already in motion to `the-campaign-decision.html`.
+- Update 7: Refresh the three outreach pages (Router, Campaign Decision, Battlecard) with the current outreach logic, without repeating content across pages.
+- Update 8: Refresh `the-continuity-layer.html` with the stage model, platform status, follow-up hygiene, daily moments, routing and weekly roll-up.
+- Final check: every live page loads, every link works, privacy scan across both repos and git log, CLAUDE.md and README list every page.
+
+## Workflow for updates
+
+Wyatt is non-technical. He reads summaries, looks at previews, and replies "approve" or gives feedback. Work through one update at a time and never start the next until the current one is approved and live.
+
+1. **Build** the change in the local repo. Don't commit yet.
+2. **Check** it: run the privacy scan on every changed file; confirm every link on changed pages resolves to a real file in the repo or a real URL; confirm the HTML has no unclosed tags; confirm new pages have a card on `index.html` and entries here and in `README.md`.
+3. **Preview**: open each new or changed HTML page in Wyatt's default browser (`start "" "<full path>"`).
+4. **Summarize** in this format: Update [number]: [name] / Files changed / What changed, in plain English (3 to 8 bullets) / Privacy scan result / Pages opened / "Type approve to commit and publish, or tell me what to change."
+5. **Wait** for his reply. On feedback, make the changes and repeat steps 2 to 5.
+6. **On "approve"**: commit with a clear message, author `Wyatt Boelens <wkboelens@gmail.com>`, and no Co-Authored-By trailer or any other email address. Push to `main`. Check the live URL every 30 seconds for up to 5 minutes until it shows the new text.
+7. **Report** in one or two lines: committed, pushed, live at [URL].
+
+If anything fails (push rejected, page not live after 5 minutes, sign-in needed), stop and explain in plain English what happened and what Wyatt needs to do.
+
+Deploy is automatic through GitHub Pages once changes reach `main`.

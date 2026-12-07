@@ -1,3 +1,20 @@
-# wyatt-boelens.github.io
-Outlining the architecture and logic behind GTM systems, AI agents, and workflows I've designed and built.
-I am currently leveraging these to scale my personalization, establish relevance, and deliver tailored messaging in outbound motions. These workflows enhance the accuracy of ICP fit and deliver relevant value props and address pains/challenges unique to specific personas, without the overhead of formal GTM tools like SalesNav, ZoomInfo, SalesLoft and others.
+# Wyatt Boelens: GTM Systems Portfolio
+
+This portfolio shows the GTM systems and AI agents I have designed and built for outbound sales, pipeline management and partner activation. Each case study reconstructs a real system with fictional companies, people and data. The architecture, decision rules and reasoning behind each rule are real. The site is live at https://wyatt-boelens.github.io/.
+
+## Case studies
+
+- [Signal Prospecting Tool](https://wyatt-boelens.github.io/signal-prospecting-tool.html): a signal-based outbound system, run by Claude with Apollo and a Google Sheet, that finds dated buying signals, checks each one against ten hard stops, and gives a rep a short list to approve before anything is sent.
+- [The Buying Committee Router](https://wyatt-boelens.github.io/buying-committee-router.html): a rules-based agent that reads a prospect list, assigns each person a likely buying-committee role, matches a reference customer, and writes a first message suited to that role.
+- [The Campaign Decision](https://wyatt-boelens.github.io/the-campaign-decision.html): a layer on top of the Router that decides whether a prospect needs one message or a multi-touch campaign, with the trade-offs weighed before it was built.
+- [Brand Activation Workflow](https://wyatt-boelens.github.io/brand-activation-workflow.html): a Claude skill that turns notes from a sales demo into a follow-up email and two checklists, with the skill source in [`skills/brand-activation-workflow/`](skills/brand-activation-workflow/SKILL.md).
+- [The Continuity Layer](https://wyatt-boelens.github.io/the-continuity-layer.html): a daily pipeline prioritization rhythm that carries context from one day to the next and defines exactly when a deal counts as closed.
+- [Beyond the Battlecard](https://wyatt-boelens.github.io/beyond-the-battlecard.html): a seven-part framework for writing outreach copy specific to one role, with a step that tests every draft against that role's likely objections.
+
+## Public template
+
+The Signal Prospecting Tool is also published as a ready-to-use MIT-licensed template: https://github.com/wyatt-boelens/signal-prospecting-tool
+
+## Contact
+
+LinkedIn: https://www.linkedin.com/in/wyatt-boelens/ · Email: Wkboelens@gmail.com
